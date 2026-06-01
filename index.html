@@ -7,189 +7,174 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323:wght@400&display=swap');
 *{box-sizing:border-box;margin:0;padding:0;}
-body{background:#1a1a2e;font-family:'VT323',monospace;color:#e0d8c0;min-height:100vh;overflow-x:hidden;font-size:14px;}
+body{background:#1a1a2e;font-family:'VT323',monospace;color:#e0d8c0;min-height:100vh;font-size:15px;overflow-x:hidden;}
 ::-webkit-scrollbar{width:5px;height:5px;}
 ::-webkit-scrollbar-track{background:#1a1a2e;}
 ::-webkit-scrollbar-thumb{background:#4a3f2f;}
-.pixel-btn{font-family:'VT323',monospace;font-size:13px;padding:5px 10px;border:2px solid #7a6a50;cursor:pointer;transition:all 0.1s;letter-spacing:0.5px;box-shadow:2px 2px 0 #0a0a0a;outline:none;white-space:nowrap;line-height:1.2;}
-.pixel-btn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 #0a0a0a;}
-.pixel-btn:hover{filter:brightness(1.2);}
-.pixel-btn:disabled{opacity:0.4;cursor:not-allowed;filter:none;}
-.btn-green{background:#1a4a1a;color:#7fff7f;border-color:#3a8a3a;}
-.btn-blue{background:#1a2a5a;color:#7fbfff;border-color:#3a5a9a;}
-.btn-red{background:#4a1a1a;color:#ff7f7f;border-color:#8a3a3a;}
-.btn-yellow{background:#4a3a1a;color:#ffdf7f;border-color:#9a7a3a;}
-.btn-purple{background:#2a1a4a;color:#cf7fff;border-color:#6a3a9a;}
-.btn-gray{background:#2a2a3a;color:#c0c0c0;border-color:#5a5a6a;}
+
+/* BUTTONS */
+.pbtn{font-family:'VT323',monospace;font-size:14px;padding:5px 11px;border:2px solid #7a6a50;cursor:pointer;transition:all 0.1s;box-shadow:2px 2px 0 #0a0a0a;outline:none;white-space:nowrap;line-height:1.2;}
+.pbtn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 #0a0a0a;}
+.pbtn:hover:not(:disabled){filter:brightness(1.2);}
+.pbtn:disabled{opacity:.38;cursor:not-allowed;}
+.g{background:#1a4a1a;color:#7fff7f;border-color:#3a8a3a;}
+.b{background:#1a2a5a;color:#7fbfff;border-color:#3a5a9a;}
+.r{background:#4a1a1a;color:#ff7f7f;border-color:#8a3a3a;}
+.y{background:#4a3a1a;color:#ffdf7f;border-color:#9a7a3a;}
+.p{background:#2a1a4a;color:#cf7fff;border-color:#6a3a9a;}
+.gr{background:#2a2a3a;color:#c0c0c0;border-color:#5a5a6a;}
 
 /* TOPBAR */
 #topbar{background:#0d0d1a;border-bottom:3px solid #4a3f2f;padding:5px 8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
-.logo-text{font-family:'Press Start 2P',monospace;font-size:6px;color:#cf7fff;line-height:1.5;white-space:nowrap;}
-.stat-pill{background:#1a1a2e;border:1px solid #4a3f2f;padding:2px 6px;font-size:12px;display:flex;align-items:center;gap:3px;white-space:nowrap;}
+.logo{font-family:'Press Start 2P',monospace;font-size:6px;color:#cf7fff;line-height:1.5;white-space:nowrap;}
+.pill{background:#1a1a2e;border:1px solid #4a3f2f;padding:2px 6px;font-size:13px;display:flex;align-items:center;gap:3px;white-space:nowrap;}
 
 /* TABS */
-#tabs{display:flex;background:#0d0d1a;border-bottom:3px solid #4a3f2f;overflow-x:auto;scrollbar-width:none;}
+#tabs{display:flex;background:#0d0d1a;border-bottom:3px solid #4a3f2f;overflow-x:auto;}
 #tabs::-webkit-scrollbar{display:none;}
-.tab{font-family:'VT323',monospace;font-size:13px;padding:6px 11px;cursor:pointer;border-right:1px solid #4a3f2f;color:#7a6a50;white-space:nowrap;flex-shrink:0;}
+.tab{font-family:'VT323',monospace;font-size:14px;padding:7px 12px;cursor:pointer;border-right:1px solid #4a3f2f;color:#7a6a50;white-space:nowrap;flex-shrink:0;}
 .tab:hover{color:#e0d8c0;background:#1a1a2e;}
 .tab.active{color:#ffdf7f;background:#1a1a30;border-bottom:3px solid #ffdf7f;margin-bottom:-3px;}
 
 /* MAIN */
-#main-content{padding:7px;background:#12121e;}
-#office-scene{background:#1e1a2e;border:3px solid #4a3f2f;padding:7px;margin-bottom:7px;min-height:80px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
-.emp-sprite{width:50px;height:68px;border:2px solid #4a3f2f;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:3px 2px;cursor:pointer;transition:border-color 0.2s;position:relative;text-align:center;gap:1px;flex-shrink:0;}
-.emp-sprite:hover{border-color:#ffdf7f;}
-.emp-sprite .av{font-size:22px;margin-bottom:1px;}
-.emp-sprite .en{font-size:7px;color:#e0d8c0;line-height:1.1;}
-.emp-sprite .er{font-size:6px;color:#7a9a7a;line-height:1.1;}
-.imp-badge{position:absolute;top:-6px;right:-6px;background:#5a1a1a;border:1px solid #ff7f7f;font-size:7px;padding:1px 2px;color:#ff7f7f;}
+#main{padding:7px;background:#12121e;}
+#office{background:#1e1a2e;border:3px solid #4a3f2f;padding:7px;margin-bottom:7px;min-height:72px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.esp{width:50px;height:66px;border:2px solid;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:3px 2px;cursor:pointer;transition:border-color .2s;position:relative;text-align:center;gap:1px;flex-shrink:0;}
+.esp:hover{filter:brightness(1.15);}
+.esp .av{font-size:21px;}
+.esp .en{font-size:7px;color:#e0d8c0;line-height:1.1;}
+.esp .er{font-size:6px;color:#7a9a7a;line-height:1.1;}
+.badge{position:absolute;top:-6px;right:-6px;font-size:7px;padding:1px 2px;border:1px solid;}
 
-/* PANELS */
-.panel{background:#1a1a2e;border:3px solid #4a3f2f;padding:9px;margin-bottom:7px;}
-.ptitle{font-family:'Press Start 2P',monospace;font-size:7px;color:#ffdf7f;margin-bottom:8px;padding-bottom:5px;border-bottom:2px solid #4a3f2f;letter-spacing:1px;}
-.prog-bar{display:flex;align-items:center;gap:5px;margin-bottom:3px;}
-.prog-label{font-size:11px;color:#8a8070;width:88px;flex-shrink:0;}
-.prog-bg{flex:1;height:9px;background:#2a2a3a;border:1px solid #4a3f2f;min-width:20px;}
-.prog-fill{height:100%;}
-.prog-val{font-size:11px;width:30px;text-align:right;flex-shrink:0;}
+/* PANEL */
+.panel{background:#1a1a2e;border:3px solid #4a3f2f;padding:10px;margin-bottom:8px;}
+.pt{font-family:'Press Start 2P',monospace;font-size:7px;color:#ffdf7f;margin-bottom:9px;padding-bottom:5px;border-bottom:2px solid #4a3f2f;letter-spacing:1px;}
+.pb{display:flex;align-items:center;gap:5px;margin-bottom:4px;}
+.pl{font-size:12px;color:#8a8070;width:92px;flex-shrink:0;}
+.pbg{flex:1;height:9px;background:#2a2a3a;border:1px solid #4a3f2f;min-width:20px;}
+.pf{height:100%;}
+.pv{font-size:12px;width:32px;text-align:right;flex-shrink:0;}
+.row{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px;}
+.tip{background:#1a1a10;border:2px solid #7a7a3a;padding:5px 8px;font-size:12px;color:#c0c07f;text-align:center;margin-bottom:7px;}
 
-/* HIRE CARDS — fixed height, uniform */
-.hire-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;align-items:stretch;}
-.hire-card{
-  background:#1a1a2e;border:2px solid #4a3f2f;padding:8px;
-  cursor:pointer;transition:border-color 0.2s;
-  display:flex;flex-direction:column;
-  min-height:320px;
-}
-.hire-card:hover{border-color:#ffdf7f;}
-.hire-card .hc-top{flex:1;display:flex;flex-direction:column;}
-.hire-card .hc-btn{margin-top:auto;padding-top:6px;}
+/* HIRE CARDS */
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:8px;align-items:stretch;}
+.hcard{background:#1a1a2e;border:2px solid;padding:8px;cursor:pointer;transition:border-color .2s;display:flex;flex-direction:column;min-height:300px;}
+.hcard:hover{filter:brightness(1.08);}
+.hcard .hbody{flex:1;display:flex;flex-direction:column;}
+.hcard .hfoot{margin-top:auto;padding-top:6px;}
 
-/* PROJECT CARDS */
-.proj-card{background:#1e1a2e;border:2px solid #4a3f2f;padding:9px;margin-bottom:7px;}
-.proj-create-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-bottom:10px;}
-.proj-option{background:#1e1a2e;padding:10px;display:flex;flex-direction:column;}
-.proj-option .po-body{flex:1;}
-.proj-option .po-btn{margin-top:auto;padding-top:8px;}
+/* PROJ OPTIONS */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:10px;margin-bottom:10px;}
+.popt{padding:10px;display:flex;flex-direction:column;border:3px solid;}
+.popt .pb2{flex:1;}
+.popt .pf2{margin-top:auto;padding-top:8px;}
 
-/* MISSIONS */
-.mission-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;}
-.mission-card{background:#1a1a2e;border:2px solid #4a3f2f;padding:8px;}
+/* MISSION */
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:8px;}
+.mc{background:#1a1a2e;border:2px solid;padding:8px;}
 
 /* RESEARCH */
-.research-timeline{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;}
-.pioneer-card{min-width:135px;max-width:160px;background:#1a1a2e;border:2px solid #4a3f2f;padding:7px;text-align:center;cursor:pointer;transition:all 0.2s;flex-shrink:0;}
-.pioneer-card.unlocked{border-color:#7fff7f;background:#0a1a0a;}
-.pioneer-card:hover:not([style*='opacity']){border-color:#ffdf7f;}
+.rtl{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;}
+.pc2{min-width:130px;max-width:155px;background:#1a1a2e;border:2px solid #4a3f2f;padding:7px;text-align:center;flex-shrink:0;}
+.pc2.unlocked{border-color:#7fff7f;background:#0a1a0a;}
 
 /* EQUITY */
-.equity-bar-container{height:13px;background:#2a2a3a;border:1px solid #4a3f2f;position:relative;}
-.equity-bar-fill{height:100%;background:linear-gradient(90deg,#ff3a3a,#ffdf00,#3aff3a);}
-.equity-marker{position:absolute;top:0;height:100%;width:2px;background:#fff;opacity:0.4;}
+.eqbar{height:14px;background:#2a2a3a;border:1px solid #4a3f2f;position:relative;overflow:hidden;}
+.eqfill{position:absolute;top:0;height:100%;}
+.eqmark{position:absolute;top:0;height:100%;width:2px;background:#fff;opacity:.35;}
 
 /* ALERTS */
-#alert-area{position:fixed;top:7px;right:7px;z-index:1000;display:flex;flex-direction:column;gap:4px;max-width:230px;pointer-events:none;}
-.alert-toast{background:#1a0a0a;border:2px solid #ff7f7f;padding:5px 9px;font-size:11px;color:#ff7f7f;box-shadow:3px 3px 0 #0a0a0a;animation:slideIn 0.3s;}
-.alert-toast.success{background:#0a1a0a;border-color:#7fff7f;color:#7fff7f;}
-.alert-toast.info{background:#0a0a1a;border-color:#7fbfff;color:#7fbfff;}
-@keyframes slideIn{from{transform:translateX(30px);opacity:0;}to{transform:translateX(0);opacity:1;}}
+#alerts{position:fixed;top:7px;right:7px;z-index:1000;display:flex;flex-direction:column;gap:4px;max-width:230px;pointer-events:all;}
+.toast{background:#1a0a0a;border:2px solid #ff7f7f;padding:5px 9px;font-size:12px;color:#ff7f7f;box-shadow:3px 3px 0 #0a0a0a;animation:sIn .3s;cursor:grab;user-select:none;touch-action:pan-y;}
+.toast.success{background:#0a1a0a;border-color:#7fff7f;color:#7fff7f;}
+.toast.info{background:#0a0a1a;border-color:#7fbfff;color:#7fbfff;}
+@keyframes sIn{from{transform:translateX(30px);opacity:0;}to{transform:translateX(0);opacity:1;}}
+@keyframes sOut{to{transform:translateX(260px);opacity:0;}}
+.removing{animation:sOut .25s forwards;}
 
 /* BOTTOM */
-#bottom-bar{background:#0d0d1a;border-top:3px solid #4a3f2f;padding:5px 8px;font-size:11px;color:#7a6a50;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px;}
+#bot{background:#0d0d1a;border-top:3px solid #4a3f2f;padding:5px 8px;font-size:12px;color:#7a6a50;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px;}
 
 /* MODAL */
-.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.87);display:flex;align-items:center;justify-content:center;z-index:500;padding:10px;}
-.modal-box{background:#1a1a2e;border:4px solid #7a6a50;box-shadow:6px 6px 0 #0a0a0a;padding:16px;max-width:400px;width:100%;max-height:90vh;overflow-y:auto;}
-.modal-title{font-family:'Press Start 2P',monospace;font-size:7px;color:#ffdf7f;margin-bottom:9px;letter-spacing:1px;}
-.modal-desc{color:#c0b8a0;margin-bottom:11px;font-size:12px;line-height:1.5;white-space:pre-line;}
+.mover{position:fixed;inset:0;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;z-index:500;padding:10px;}
+.mbox{background:#1a1a2e;border:4px solid #7a6a50;box-shadow:6px 6px 0 #0a0a0a;padding:16px;max-width:420px;width:100%;max-height:88vh;overflow-y:auto;position:relative;}
+.mbox .mclose{position:absolute;top:8px;right:8px;background:#4a1a1a;border:2px solid #8a3a3a;color:#ff7f7f;font-family:'VT323',monospace;font-size:16px;padding:2px 8px;cursor:pointer;}
+.mbox .mclose:hover{filter:brightness(1.2);}
+.mtitle{font-family:'Press Start 2P',monospace;font-size:7px;color:#ffdf7f;margin-bottom:9px;letter-spacing:1px;padding-right:40px;}
+.mdesc{color:#c0b8a0;margin-bottom:11px;font-size:13px;line-height:1.5;white-space:pre-line;}
 
 /* TUTORIAL */
-#tutorial-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.93);z-index:900;display:flex;align-items:center;justify-content:center;padding:10px;}
-#tutorial-box{background:#1a1a2e;border:4px solid #cf7fff;box-shadow:8px 8px 0 #0a0a0a;padding:18px;max-width:480px;width:100%;max-height:90vh;overflow-y:auto;}
-.tut-title{font-family:'Press Start 2P',monospace;font-size:8px;color:#cf7fff;margin-bottom:12px;}
-.tut-step{background:#12121e;border:2px solid #4a3f2f;padding:9px;margin-bottom:7px;}
-.tut-step-title{font-size:13px;color:#ffdf7f;margin-bottom:4px;}
-.tut-step-desc{font-size:12px;color:#c0b8a0;line-height:1.5;}
-.tut-nav{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px;}
+#tover{position:fixed;inset:0;background:rgba(0,0,0,.93);z-index:900;display:flex;align-items:center;justify-content:center;padding:10px;}
+#tbox{background:#1a1a2e;border:4px solid #cf7fff;box-shadow:8px 8px 0 #0a0a0a;padding:18px;max-width:480px;width:100%;max-height:90vh;overflow-y:auto;}
+.ttitle{font-family:'Press Start 2P',monospace;font-size:8px;color:#cf7fff;margin-bottom:12px;}
+.tstep{background:#12121e;border:2px solid #4a3f2f;padding:9px;margin-bottom:7px;}
+.tshead{font-size:14px;color:#ffdf7f;margin-bottom:4px;}
+.tsdesc{font-size:13px;color:#c0b8a0;line-height:1.5;}
+.tnav{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px;}
+.ndot{display:inline-block;width:6px;height:6px;background:#ff5050;border-radius:50%;margin-left:3px;vertical-align:middle;}
 
-.tip-box{background:#1a1a10;border:2px solid #7a7a3a;padding:5px 8px;font-size:11px;color:#c0c07f;text-align:center;margin-bottom:7px;}
-.notif-dot{display:inline-block;width:6px;height:6px;background:#ff5050;border-radius:50%;margin-left:3px;vertical-align:middle;}
-.btn-row{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px;}
-.tag{display:inline-block;padding:1px 6px;font-size:10px;border:1px solid;margin-right:3px;}
-
-/* Responsive overrides */
-@media(max-width:500px){
-  .hire-grid{grid-template-columns:1fr 1fr;}
-  .hire-card{min-height:0;}
-  .proj-create-grid{grid-template-columns:1fr;}
-  .logo-text{display:none;}
-  .stat-pill{font-size:11px;padding:2px 4px;}
-  .tab{font-size:12px;padding:5px 8px;}
-}
-@media(max-width:360px){
-  .hire-grid{grid-template-columns:1fr;}
-}
+@media(max-width:500px){.hgrid{grid-template-columns:1fr 1fr;}.pgrid{grid-template-columns:1fr;}.logo{display:none;}.pill{font-size:12px;padding:2px 4px;}.tab{font-size:12px;padding:5px 8px;}}
+@media(max-width:360px){.hgrid{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
-<div id="alert-area"></div>
+<div id="alerts"></div>
 
 <!-- TUTORIAL -->
-<div id="tutorial-overlay">
-  <div id="tutorial-box">
-    <div class="tut-title">📖 TUTORIAL — CÓDIGO DE BELA</div>
-    <div id="tut-content"></div>
-    <div class="tut-nav">
-      <button class="pixel-btn btn-gray" id="tut-prev" onclick="tutNav(-1)">◀ ANTERIOR</button>
-      <span style="font-size:12px;color:#7a6a50;" id="tut-counter">1/6</span>
-      <button class="pixel-btn btn-green" id="tut-next" onclick="tutNav(1)">PRÓXIMO ▶</button>
+<div id="tover">
+  <div id="tbox">
+    <div class="ttitle">📖 TUTORIAL — CÓDIGO DE BELA</div>
+    <div id="tcontent"></div>
+    <div class="tnav">
+      <button class="pbtn gr" id="tprev" onclick="tutNav(-1)">◀ ANTERIOR</button>
+      <span style="font-size:13px;color:#7a6a50;" id="tcount">1/7</span>
+      <button class="pbtn g" id="tnext" onclick="tutNav(1)">PRÓXIMO ▶</button>
     </div>
   </div>
 </div>
 
 <!-- TOPBAR -->
 <div id="topbar">
-  <div class="logo-text">CÓDIGO DE BELA<br>LEGADO E MERCADO</div>
-  <div style="flex:1;min-width:4px;"></div>
-  <div class="stat-pill">💰<span style="color:#7fff7f" id="d-money">$25.000</span></div>
-  <div class="stat-pill">❤️<span style="color:#ff7fbf" id="d-fans">1.250</span></div>
-  <div class="stat-pill">🔬<span style="color:#7fbfff" id="d-research">0</span></div>
-  <div class="stat-pill">S<strong id="d-sprint">1</strong>·<span id="d-month">Jan/25</span></div>
-  <button class="pixel-btn btn-gray" onclick="showTutorial()" style="font-size:11px;">❓</button>
+  <div class="logo">CÓDIGO DE BELA<br>LEGADO E MERCADO</div>
+  <div style="flex:1;min-width:2px;"></div>
+  <div class="pill">💰<span style="color:#7fff7f" id="dm">$25.000</span></div>
+  <div class="pill">❤️<span style="color:#ff7fbf" id="df">1.250</span></div>
+  <div class="pill">🔬<span style="color:#7fbfff" id="dr">0</span></div>
+  <div class="pill">S<strong id="ds">1</strong>·<span id="dmo">Jan/25</span></div>
+  <button class="pbtn gr" onclick="showTut()" style="font-size:12px;">❓</button>
 </div>
 
 <!-- TABS -->
 <div id="tabs">
-  <div class="tab active" onclick="switchTab('pessoal')" id="tab-pessoal">PESSOAL</div>
-  <div class="tab" onclick="switchTab('projetos')" id="tab-projetos">PROJETOS</div>
-  <div class="tab" onclick="switchTab('criar-projeto')" id="tab-criar-projeto">+ PROJETO</div>
-  <div class="tab" onclick="switchTab('contratar')" id="tab-contratar">CONTRATAR</div>
-  <div class="tab" onclick="switchTab('pesquisa')" id="tab-pesquisa">PESQUISA</div>
-  <div class="tab" onclick="switchTab('missoes')" id="tab-missoes">MISSÕES<span class="notif-dot" id="missions-dot"></span></div>
-  <div class="tab" onclick="switchTab('stats')" id="tab-stats">STATS</div>
+  <div class="tab active" onclick="swTab('pessoal')" id="tab-pessoal">PESSOAL</div>
+  <div class="tab" onclick="swTab('projetos')" id="tab-projetos">PROJETOS</div>
+  <div class="tab" onclick="swTab('criar')" id="tab-criar">+ PROJETOS</div>
+  <div class="tab" onclick="swTab('contratar')" id="tab-contratar">CONTRATAR</div>
+  <div class="tab" onclick="swTab('pesquisa')" id="tab-pesquisa">PESQUISA</div>
+  <div class="tab" onclick="swTab('missoes')" id="tab-missoes">MISSÕES<span class="ndot" id="mdot"></span></div>
+  <div class="tab" onclick="swTab('status')" id="tab-status">STATUS</div>
 </div>
 
 <!-- MAIN -->
-<div id="main-content">
-  <div id="office-scene">
-    <span style="color:#4a3f2f;font-size:12px;" id="office-msg">Escritório vazio. Contrate sua equipe!</span>
-  </div>
-  <div id="content-area"></div>
-  <div id="company-status"></div>
+<div id="main">
+  <div id="office"><span style="color:#4a3f2f;font-size:13px;" id="ofmsg">Escritório vazio — contrate sua equipe!</span></div>
+  <div id="content"></div>
+  <div id="cstatus"></div>
 </div>
 
-<!-- BOTTOM -->
-<div id="bottom-bar">
-  <span id="tip-text" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">💡 Equipes diversas inovam mais!</span>
-  <button class="pixel-btn btn-green" onclick="nextSprint()">▶ SPRINT</button>
+<div id="bot">
+  <span id="tiptext" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">💡 Equipes diversas inovam mais!</span>
+  <button class="pbtn g" onclick="nextSprint()">▶ PRÓXIMO SPRINT</button>
 </div>
 
 <!-- MODAL -->
-<div class="modal-overlay" id="event-modal" style="display:none;">
-  <div class="modal-box">
-    <div class="modal-title" id="modal-title"></div>
-    <div class="modal-desc" id="modal-desc"></div>
-    <div id="modal-choices" style="display:flex;flex-direction:column;gap:6px;"></div>
+<div class="mover" id="modal" style="display:none;">
+  <div class="mbox">
+    <button class="mclose" onclick="closeModal()">✕</button>
+    <div class="mtitle" id="mtitle"></div>
+    <div class="mdesc" id="mdesc"></div>
+    <div id="mchoices" style="display:flex;flex-direction:column;gap:6px;"></div>
   </div>
 </div>
 
@@ -198,162 +183,213 @@ const MONTHS=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov',
 const FN=['Ana','Beatriz','Camila','Diana','Elena','Fernanda','Gabriela','Helena','Isabela','Juliana','Karen','Lívia','Mariana','Natália','Olívia','Paula','Rafaela','Sofia','Tatiana','Valentina'];
 const MN=['André','Bruno','Carlos','Daniel','Eduardo','Felipe','Gabriel','Henrique','Igor','João','Lucas','Marcos','Nícolas','Otto','Pedro','Rafael','Samuel','Thiago','Vinícius','William'];
 const LN=['Silva','Santos','Souza','Lima','Ferreira','Alves','Mendes','Ribeiro','Costa','Oliveira','Carvalho','Rocha','Pereira','Gomes','Martins'];
-const ROLES_F=['Desenvolvedora','Desenvolvedora','Desenvolvedora Sênior','UX Designer','QA Engineer','DevOps','Analista de Dados','Scrum Master'];
-const ROLES_M=['Desenvolvedor','Desenvolvedor','Desenvolvedor Sênior','UX Designer','QA Engineer','DevOps','Gerente de Produtos','Arquiteto de Sistemas'];
-const F_AV=['👩‍💻','👩🏽‍💻','👩🏿‍💻','👩‍🔬','👩🏽‍🔬'];
-const M_AV=['👨‍💻','👨🏽‍💻','👨🏿‍💻','👨‍🔬','🧔'];
-const DESCS=['Apaixonada(o) por código limpo e boas práticas.','Especialista em sistemas distribuídos.','Foco em experiência do usuário e acessibilidade.','Experiência em startups e metodologias ágeis.','Referência em segurança e arquitetura.','Forte background em análise de dados e IA.','Excelente comunicação e liderança de equipes.','Criativa(o) e orientada(o) a resultados de negócio.'];
-const PROJ_E=['App de Notas','Calculadora Plus','Widget Clima','Quiz Rápido','Conversor de Moedas','To-Do Pixel','Cronômetro Pro'];
-const PROJ_M=['Plataforma de Cursos','App de Delivery','Dashboard Analytics','Sistema de Agendamento','App de Fitness','CRM Simples','Marketplace Local'];
-const PROJ_H=['Metaverso Educacional','IA de Diagnóstico','Plataforma Financeira Global','Motor de Jogo 3D','Rede Social Descentralizada','Sistema de Saúde Integrado'];
-const GENRES=['Utilidade','Educação','Entretenimento','Saúde','Negócios','Social','Jogo'];
-const PLATFORMS=['Mobile','Web','PC/Console','Cross-platform'];
-const TIPS=['💡 Equipes diversas inovam mais!','💡 Salários iguais evitam escândalos!','💡 Mentoria reduz Síndrome do Impostor!','💡 Pesquise as pioneiras para bônus!','💡 Liderança mista aumenta inovação!','⚠️ Rejeitar sugestões femininas gera viés!','💡 Projetos difíceis rendem muito mais!','💡 Funcionário em muitos projetos fica sobrecarregado!'];
-const PIONEER_DATA=[
-  {id:'ada',name:'Ada Lovelace',year:'1843',desc:'Primeiro algoritmo.',cost:30,bonus:'Inovação +10%',avatar:'👩‍🔬',unlocked:false,apply:()=>{G.innovation=Math.min(100,G.innovation+10);}},
-  {id:'grace',name:'Grace Hopper',year:'1952',desc:'Criadora do compilador.',cost:40,bonus:'Eficiência +15%',avatar:'👩‍✈️',unlocked:false,apply:()=>{G.morale=Math.min(100,G.morale+8);G.innovation=Math.min(100,G.innovation+5);}},
-  {id:'margaret',name:'M. Hamilton',year:'1969',desc:'Software do Apollo.',cost:50,bonus:'Reputação +20%',avatar:'👩‍🚀',unlocked:false,apply:()=>{G.reputation=Math.min(100,G.reputation+20);}},
-  {id:'katherine',name:'K. Johnson',year:'1962',desc:'Cálculos espaciais.',cost:35,bonus:'Moral +12%',avatar:'🧮',unlocked:false,apply:()=>{G.morale=Math.min(100,G.morale+12);}},
+const RF=['Desenvolvedora','Desenvolvedora','Desenvolvedora Sênior','UX Designer','QA Engineer','DevOps','Analista de Dados','Scrum Master'];
+const RM=['Desenvolvedor','Desenvolvedor','Desenvolvedor Sênior','UX Designer','QA Engineer','DevOps','Gerente de Produtos','Arquiteto de Sistemas'];
+// Role descriptions
+const ROLE_DESC={
+  'Desenvolvedora':'Codifica funcionalidades. Aumenta o progresso de projetos técnicos.',
+  'Desenvolvedor':'Codifica funcionalidades. Aumenta o progresso de projetos técnicos.',
+  'Desenvolvedora Sênior':'Experiente. Bônus extra de progresso em projetos difíceis.',
+  'Desenvolvedor Sênior':'Experiente. Bônus extra de progresso em projetos difíceis.',
+  'UX Designer':'Melhora experiência do usuário. Aumenta satisfação do cliente e reputação.',
+  'QA Engineer':'Garante qualidade. Reduz bugs e penalidades de atraso.',
+  'DevOps':'Automatiza processos. Aumenta eficiência de desenvolvimento.',
+  'Analista de Dados':'Gera insights estratégicos. Bônus de inovação.',
+  'Scrum Master':'Organiza sprints. Reduz penalidade de sobrecarga da equipe.',
+  'Gerente de Produtos':'Define estratégia. Bônus de reputação e satisfação.',
+  'Arquiteto de Sistemas':'Projeta a estrutura técnica. Bônus em projetos difíceis.',
+};
+const FA=['👩‍💻','👩🏽‍💻','👩🏿‍💻','👩‍🔬','👩🏽‍🔬'];
+const MA=['👨‍💻','👨🏽‍💻','👨🏿‍💻','👨‍🔬','🧔'];
+const DESCS=['Apaixonada(o) por código limpo e boas práticas.','Especialista em sistemas distribuídos.','Foco em experiência do usuário e acessibilidade.','Experiência em startups e metodologias ágeis.','Referência em segurança e arquitetura.','Background forte em análise de dados e IA.','Excelente comunicação e liderança de equipes.','Criativa(o) e orientada(o) a resultados de negócio.'];
+const PE=['App de Notas','Calculadora Plus','Widget Clima','Quiz Rápido','Conversor de Moedas','To-Do Pixel','Cronômetro Pro'];
+const PM=['Plataforma de Cursos','App de Delivery','Dashboard Analytics','Sistema de Agendamento','App de Fitness','CRM Simples','Marketplace Local'];
+const PH=['Metaverso Educacional','IA de Diagnóstico','Plataforma Financeira Global','Motor de Jogo 3D','Rede Social Descentralizada','Sistema de Saúde Integrado'];
+const PG=['Utilidade','Educação','Entretenimento','Saúde','Negócios','Social','Jogo'];
+const PP=['Mobile','Web','PC/Console','Cross-platform'];
+const TIPS=['💡 Equipes diversas inovam mais e resolvem melhores problemas!','💡 Salários iguais evitam escândalos públicos!','💡 Mentoria reduz a Síndrome do Impostor das funcionárias!','💡 Pesquise as pioneiras para bônus permanentes!','💡 Liderança mista aumenta a inovação da empresa!','⚠️ Rejeitar sugestões femininas cria alerta de viés!','💡 Projetos difíceis rendem muito mais, mas exigem equipe forte!','💡 Sem equipe alocada, o projeto não avança!'];
+
+const MAX_PROJ=2;
+
+const PIONEER_POOL=[
+  {id:'ada',name:'Ada Lovelace',year:'1843',desc:'Criou o primeiro algoritmo da história, fundando a base da computação moderna.',cost:30,bonus:'Inovação +10%',icon:'👩‍🔬',effect:()=>{G.innovation=cap(G.innovation+10);}},
+  {id:'grace',name:'Grace Hopper',year:'1952',desc:'Inventou o compilador e criou a linguagem COBOL, tornando programação acessível.',cost:40,bonus:'Eficiência +15% (Moral +8%)',icon:'👩‍✈️',effect:()=>{G.morale=cap(G.morale+8);G.innovation=cap(G.innovation+5);}},
+  {id:'margaret',name:'Margaret Hamilton',year:'1969',desc:'Liderou o software do programa Apollo, salvando a missão lunar com seu código.',cost:50,bonus:'Reputação +20%',icon:'👩‍🚀',effect:()=>{G.reputation=cap(G.reputation+20);}},
+  {id:'katherine',name:'Katherine Johnson',year:'1962',desc:'Seus cálculos matemáticos foram essenciais para o sucesso das missões espaciais.',cost:35,bonus:'Moral da equipe +12%',icon:'🧮',effect:()=>{G.morale=cap(G.morale+12);}},
+  {id:'radia',name:'Radia Perlman',year:'1985',desc:'Inventou o protocolo STP, essencial para a internet moderna. Conhecida como "mãe da internet".',cost:45,bonus:'Diversidade +10% inovação',icon:'🌐',effect:()=>{G.innovation=cap(G.innovation+10);G.reputation=cap(G.reputation+5);}},
+  {id:'anita',name:'Anita Borg',year:'1994',desc:'Fundou o Instituto para Mulheres e Tecnologia, abrindo portas para mulheres na computação.',cost:55,bonus:'Síndrome do Impostor -15% global',icon:'✊',effect:()=>{G.team.filter(e=>e.gender==='f').forEach(e=>e.imp=Math.max(5,e.imp-15));}},
 ];
 const MISSION_DATA=[
-  {id:'m1',title:'Missão de Acolhimento',desc:'Promover 2 mulheres para liderança.',goal:2,getProgress:()=>G.team.filter(e=>e.isLeader).length,bonus:'Impostor -10% global',color:'#6a2a8a',completed:false},
-  {id:'m2',title:'Auditoria de Algoritmo',desc:'Contratar 3 mulheres técnicas.',goal:3,getProgress:()=>G.team.filter(e=>e.gender==='f'&&['Desenvolvedora','Desenvolvedora Sênior','QA Engineer','DevOps','Analista de Dados'].includes(e.role)).length,bonus:'Candidatas Sênior desbloqueadas',color:'#2a6a6a',completed:false},
-  {id:'m3',title:'Zona de Equidade',desc:'Manter 40-60% mulheres por 3 sprints.',goal:3,getProgress:()=>G.diversityStreak,bonus:'Inovação +15%',color:'#2a5a8a',completed:false},
-  {id:'m4',title:'Rede de Apoio',desc:'Mentoria para toda equipe feminina.',goal:1,getProgress:()=>{const wf=G.team.filter(e=>e.gender==='f');return(wf.length>0&&wf.every(e=>e.impostorLevel<30))?1:0;},bonus:'Colaboração +10%',color:'#2a4a2a',completed:false},
+  {id:'m1',title:'🤝 Missão de Acolhimento',desc:'Promova 2 mulheres para cargos de liderança.',goal:2,key:'leaders_f',bonus:'Impostor global -10%',color:'#6a2a8a',completed:false,claimed:false,onClaim:()=>{G.team.filter(e=>e.gender==='f').forEach(e=>e.imp=Math.max(5,e.imp-10));}},
+  {id:'m2',title:'🔬 Auditoria de Algoritmo',desc:'Contrate 3 mulheres em cargos técnicos.',goal:3,key:'women_tech',bonus:'Desbloqueio: candidatas Sênior',color:'#2a6a6a',completed:false,claimed:false,onClaim:()=>{showAlert('🎓 Candidatas Sênior desbloqueadas!','success');}},
+  {id:'m3',title:'⚖️ Zona de Equidade',desc:'Mantenha diversidade equilibrada por 3 sprints.',goal:3,key:'streak',bonus:'Inovação +15%',color:'#2a5a8a',completed:false,claimed:false,onClaim:()=>{G.innovation=cap(G.innovation+15);}},
+  {id:'m4',title:'💬 Rede de Apoio',desc:'Aplique mentoria em toda a equipe feminina.',goal:1,key:'mentored_all',bonus:'Colaboração +10% moral',color:'#2a4a2a',completed:false,claimed:false,onClaim:()=>{G.morale=cap(G.morale+10);}},
 ];
 const TUTORIAL_STEPS=[
-  {title:'🎮 Bem-vinda(o) ao Código de Bela!',desc:'Você é CEO de uma empresa de tecnologia. Monte uma equipe diversa, lance projetos e mostre que equidade é vantagem competitiva.\n\nSaldo inicial: $25.000. Gerencie com cuidado!'},
-  {title:'👥 Aba CONTRATAR',desc:'Candidatos são gerados aleatoriamente a cada acesso.\n\n♀ Mulheres têm custo menor (reflexo do mercado real) mas chegam com Síndrome do Impostor alta.\n♂ Homens chegam com salários mais altos.\n\nUse 🎲 GERAR NOVOS para ver outros perfis.'},
-  {title:'💼 + PROJETO — Novo Projeto',desc:'Sorteie projetos por dificuldade:\n\n🟢 FÁCIL: 2-4 sprints · $5k-$15k\n🟡 MÉDIO: 5-8 sprints · $20k-$50k\n🔴 DIFÍCIL: 10-15 sprints · $80k-$200k\n\nATENÇÃO: sem equipe alocada, o projeto não avança! Aloque membros antes do próximo sprint.'},
-  {title:'⚙️ Regras de Alocação',desc:'Cada funcionário pode estar em no máximo 2 projetos simultâneos.\n\nSe sobrecarregado (2 projetos), aparece indicador ⚠️ no card.\n\nO botão ⚡ PRIORIZAR só pode ser usado 1x por sprint por projeto. Use com sabedoria!'},
-  {title:'❤️ Síndrome do Impostor',desc:'Funcionárias novas chegam com Síndrome do Impostor alta.\n\n⚠️ Acima de 70%: risco de burnout!\n\nComo reduzir:\n• 🤝 Mentoria ($500) — aba PESSOAL\n• Promover à liderança\n• Desbloquear pioneiras (aba PESQUISA)'},
-  {title:'⚖️ Equidade & Missões',desc:'O Termômetro de Equidade ideal é 40-60% mulheres.\n\n📉 Abaixo de 30%: inovação cai!\n📰 Gap salarial alto: escândalos públicos!\n\n🎯 Complete MISSÕES para bônus permanentes.\n🏛️ Pesquise PIONEIRAS (Ada, Grace, Margaret, Katherine) para bônus históricos.\n\nBoa sorte! Seu legado começa agora.'},
+  {h:'🎮 Bem-vinda(o) ao Código de Bela!',d:'Você é CEO de uma empresa de tecnologia em Curitiba. Monte uma equipe diversa, lance projetos e mostre que equidade de gênero é uma vantagem competitiva — não um custo.\n\nSaldo inicial: $25.000. Cada sprint avança um mês e paga os salários.'},
+  {h:'👥 Aba CONTRATAR',d:'Candidatos são gerados aleatoriamente. Use 🎲 GERAR NOVOS para ver perfis diferentes.\n\n♀ Mulheres: custo de contratação menor (reflexo do mercado real), mas chegam com Síndrome do Impostor alta — insegurança gerada pelo ambiente hostil da indústria.\n♂ Homens: salários historicamente mais altos negociados.'},
+  {h:'💼 Aba + PROJETOS',d:'Sorteie projetos por dificuldade:\n\n🟢 FÁCIL: 2-4 sprints · $5k-$15k — ideal no início\n🟡 MÉDIO: 5-8 sprints · $20k-$50k — bom retorno\n🔴 DIFÍCIL: 10-15 sprints · $80k-$200k — renda enorme, mas exige tempo e equipe grande\n\nSem equipe alocada → projeto não avança!'},
+  {h:'⚙️ Regras de Equipe e Projetos',d:'• Cada funcionário pode estar em no máximo 2 projetos simultâneos.\n• O botão ⚡ Priorizar só pode ser usado 1x por sprint e só quando há equipe alocada.\n• Cada sprint, use ALOCAR EQUIPE para escolher quem trabalha em qual projeto.'},
+  {h:'❤️ Síndrome do Impostor',d:'Funcionárias chegam com Síndrome do Impostor alta — fenômeno real documentado na indústria de tecnologia.\n\n⚠️ Acima de 70%: risco de burnout!\n\nComo reduzir:\n• 🤝 Mentoria ($500) — aba PESSOAL\n• Promover à liderança\n• Desbloquear pioneiras (aba PESQUISA)'},
+  {h:'🏛️ Aba PESQUISA — Pioneiras',d:'Invista pontos de pesquisa (ganhos a cada sprint) para desbloquear pioneiras da computação.\n\nCada pioneira desbloqueada dá bônus permanentes e conta uma história real de mulher apagada da história da tecnologia.\n\nHá 6 pioneiras no total para descobrir!'},
+  {h:'⚖️ Equidade & Missões',d:'O Termômetro de Equidade mede o quão equilibrada é sua equipe (0% = somente um gênero, 100% = equilíbrio perfeito 50/50).\n\nZona ideal: acima de 50% de equidade.\n\n🎯 Complete MISSÕES e clique em COLETAR para receber os bônus.\n\n📰 Gap salarial alto entre gêneros gera escândalos que custam reputação!'},
 ];
 
-const MAX_PROJECTS_PER_PERSON = 2;
+function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+function pick(a){return a[rnd(0,a.length-1)];}
+function uid(){return Math.random().toString(36).slice(2,8);}
+function cap(v){return Math.min(100,Math.max(0,v));}
 
 let G={
   money:25000,fans:1250,research:0,sprint:1,monthIdx:0,year:2025,
   diversity:30,innovation:45,reputation:60,morale:70,
-  team:[],projects:[],hiresAvailable:[],
-  pioneers:PIONEER_DATA.map(p=>({...p})),
+  team:[],projects:[],hires:[],
+  pioneers:PIONEER_POOL.map(p=>({...p,unlocked:false})),
   missions:MISSION_DATA.map(m=>({...m})),
-  diversityStreak:0,biasScore:0,tipIdx:0,pendingEvent:null,
-  currentTab:'pessoal',
-  sprintPrioritized:{},// pid -> true if prioritized this sprint
+  dStreak:0,biasScore:0,tipIdx:0,pendingEvent:null,
+  currentTab:'pessoal',sprintPrio:{},
 };
 
-let tutPage=0;
-function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
-function pick(a){return a[rnd(0,a.length-1)];}
-function uid(){return Math.random().toString(36).slice(2,8);}
+let tutP=0;
 
-function genCandidate(){
+function genCand(){
   const g=Math.random()<0.5?'f':'m';
   const fn=g==='f'?pick(FN):pick(MN);
-  const ln=pick(LN);
-  const role=g==='f'?pick(ROLES_F):pick(ROLES_M);
-  const av=g==='f'?pick(F_AV):pick(M_AV);
-  const salary=g==='f'?rnd(2200,4500):rnd(3000,5500);
-  const cost=g==='f'?rnd(1500,4000):rnd(3000,6000);
-  const skills={prog:rnd(2,9),criativ:rnd(2,9),lider:rnd(1,8),exp:rnd(1,8)};
-  return {id:uid(),name:fn+' '+ln,role,gender:g,avatar:av,cost,salary,skills,
-    impostorLevel:g==='f'?rnd(50,75):rnd(10,30),isLeader:false,desc:pick(DESCS),
-    color:g==='f'?`hsl(${rnd(270,330)},40%,22%)`:`hsl(${rnd(180,240)},40%,18%)`};
+  const role=g==='f'?pick(RF):pick(RM);
+  return {
+    id:uid(),name:`${fn} ${pick(LN)}`,role,gender:g,
+    avatar:g==='f'?pick(FA):pick(MA),
+    cost:g==='f'?rnd(1500,4000):rnd(3000,6000),
+    salary:g==='f'?rnd(2200,4500):rnd(3000,5500),
+    skills:{prog:rnd(2,9),criativ:rnd(2,9),lider:rnd(1,8),exp:rnd(1,8)},
+    imp:g==='f'?rnd(50,75):rnd(10,30),
+    isLeader:false,desc:pick(DESCS),
+    color:g==='f'?`hsl(${rnd(270,330)},40%,22%)`:`hsl(${rnd(180,240)},40%,18%)`,
+  };
 }
-function genHires(n=6){G.hiresAvailable=Array.from({length:n},genCandidate);}
+function genHires(){G.hires=Array.from({length:6},genCand);}
 
-function genProject(diff){
+function genProj(diff){
   const cfg={
-    easy:{label:'FÁCIL',color:'#7fff7f',sp:()=>rnd(2,4),val:()=>rnd(5000,15000),min:1,names:PROJ_E},
-    medium:{label:'MÉDIO',color:'#ffdf7f',sp:()=>rnd(5,8),val:()=>rnd(20000,50000),min:2,names:PROJ_M},
-    hard:{label:'DIFÍCIL',color:'#ff7f7f',sp:()=>rnd(10,15),val:()=>rnd(80000,200000),min:3,names:PROJ_H},
+    easy:{lb:'FÁCIL',col:'#7fff7f',sp:()=>rnd(2,4),val:()=>rnd(5000,15000),min:1,names:PE},
+    medium:{lb:'MÉDIO',col:'#ffdf7f',sp:()=>rnd(5,8),val:()=>rnd(20000,50000),min:2,names:PM},
+    hard:{lb:'DIFÍCIL',col:'#ff7f7f',sp:()=>rnd(10,15),val:()=>rnd(80000,200000),min:3,names:PH},
   }[diff];
   const sp=cfg.sp();
-  return {id:uid(),name:pick(cfg.names),genre:pick(GENRES),platform:pick(PLATFORMS),
-    difficulty:diff,diffLabel:cfg.label,diffColor:cfg.color,
-    deadline:sp,totalSprints:sp,value:cfg.val(),minTeam:cfg.min,
-    progress:0,assignedTeam:[],prioritizedThisSprint:false};
+  return {id:uid(),name:pick(cfg.names),genre:pick(PG),platform:pick(PP),
+    diff,lb:cfg.lb,col:cfg.col,deadline:sp,total:sp,value:cfg.val(),
+    minTeam:cfg.min,progress:0,team:[],prioUsed:false};
 }
 
-function skillBars(sk){
+function skBars(sk){
   return [['</> Prog',sk.prog,'#7fbfff'],['💡 Criat',sk.criativ,'#ffdf7f'],['👥 Líder',sk.lider,'#cf7fff'],['⭐ Exp',sk.exp,'#7fff7f']]
-    .map(([l,v,c])=>`<div class="prog-bar"><div class="prog-label">${l}</div><div class="prog-bg"><div class="prog-fill" style="width:${v*10}%;background:${c};"></div></div><div class="prog-val">${v}/10</div></div>`).join('');
+    .map(([l,v,c])=>`<div class="pb"><div class="pl">${l}</div><div class="pbg"><div class="pf" style="width:${v*10}%;background:${c};"></div></div><div class="pv">${v}/10</div></div>`).join('');
 }
 
-function calcEquity(){
-  if(!G.team.length) return 50;
+// Equidade real: quão equilibrada está a proporção (0=só um gênero, 100=50/50 perfeito)
+function calcEquidade(){
+  if(!G.team.length) return 0;
+  const f=G.team.filter(e=>e.gender==='f').length;
+  const t=G.team.length;
+  const ratio=f/t; // 0..1
+  // equidade = 1 - |ratio - 0.5| / 0.5 → 0..1
+  return Math.round((1-Math.abs(ratio-0.5)/0.5)*100);
+}
+function calcFPct(){
+  if(!G.team.length) return 0;
   return Math.round(G.team.filter(e=>e.gender==='f').length/G.team.length*100);
 }
 
-function projectsForMember(eid){
-  return G.projects.filter(p=>p.assignedTeam.includes(eid)).length;
+function projOf(eid){return G.projects.filter(p=>p.team.includes(eid)).length;}
+
+function missionProgress(m){
+  if(m.key==='leaders_f') return G.team.filter(e=>e.isLeader&&e.gender==='f').length;
+  if(m.key==='women_tech') return G.team.filter(e=>e.gender==='f'&&['Desenvolvedora','Desenvolvedora Sênior','QA Engineer','DevOps','Analista de Dados'].includes(e.role)).length;
+  if(m.key==='streak') return G.dStreak;
+  if(m.key==='mentored_all'){
+    const wf=G.team.filter(e=>e.gender==='f');
+    return (wf.length>0&&wf.every(e=>e.imp<30))?1:0;
+  }
+  return 0;
 }
 
-function updateDiversity(){
-  const eq=calcEquity();
-  G.diversity=Math.min(100,Math.max(5,eq));
-  if(eq>=40&&eq<=60){G.innovation=Math.min(100,G.innovation+2);G.morale=Math.min(100,G.morale+1);}
-  else if(eq<20||eq>80){G.innovation=Math.max(5,G.innovation-3);}
-}
+function updateAll(){
+  // Equity & diversity
+  const eq=calcEquidade();
+  G.diversity=eq; // diversity IS equidade now
+  if(eq>=50){G.innovation=cap(G.innovation+2);G.morale=cap(G.morale+1);}
+  else if(eq<25){G.innovation=cap(G.innovation-2);}
 
-function updateMissions(){
-  const eq=calcEquity();
-  if(eq>=40&&eq<=60) G.diversityStreak=(G.diversityStreak||0)+1; else G.diversityStreak=0;
+  // Diversity streak (based on equidade >=50)
+  if(eq>=50) G.dStreak=Math.min(G.dStreak+1,99); else G.dStreak=0;
+
+  // Check mission completion (not claimed)
   G.missions.forEach(m=>{
-    const prog=Math.min(m.goal,m.getProgress());
-    if(prog>=m.goal&&!m.completed){m.completed=true;showAlert('🎯 MISSÃO: '+m.title+' completa!','success');}
+    const prog=missionProgress(m);
+    if(prog>=m.goal&&!m.completed){m.completed=true;showAlert('🎯 Missão completa: '+m.title+' — colete o bônus!','success');}
   });
+
+  // Notif dot: any completed but not claimed
+  document.getElementById('mdot').style.display=G.missions.some(m=>m.completed&&!m.claimed)?'inline-block':'none';
 }
 
 function render(){
-  updateTopBar();renderOffice();renderCompanyStatus();renderTab(G.currentTab);
-  document.getElementById('tip-text').textContent=TIPS[G.tipIdx%TIPS.length];
-  document.getElementById('missions-dot').style.display=G.missions.some(m=>!m.completed)?'inline-block':'none';
+  updateTopBar();renderOffice();renderStatus();renderTab(G.currentTab);
+  document.getElementById('tiptext').textContent=TIPS[G.tipIdx%TIPS.length];
 }
 
 function updateTopBar(){
-  document.getElementById('d-money').textContent='$'+G.money.toLocaleString('pt-BR');
-  document.getElementById('d-fans').textContent=G.fans.toLocaleString('pt-BR');
-  document.getElementById('d-research').textContent=G.research;
-  document.getElementById('d-sprint').textContent=G.sprint;
-  document.getElementById('d-month').textContent=MONTHS[G.monthIdx]+'/'+String(G.year).slice(2);
+  document.getElementById('dm').textContent='$'+G.money.toLocaleString('pt-BR');
+  document.getElementById('df').textContent=G.fans.toLocaleString('pt-BR');
+  document.getElementById('dr').textContent=G.research;
+  document.getElementById('ds').textContent=G.sprint;
+  document.getElementById('dmo').textContent=MONTHS[G.monthIdx]+'/'+String(G.year).slice(2);
 }
 
 function renderOffice(){
-  const area=document.getElementById('office-scene');
-  const msg=document.getElementById('office-msg');
-  area.querySelectorAll('.emp-sprite').forEach(e=>e.remove());
+  const area=document.getElementById('office');
+  const msg=document.getElementById('ofmsg');
+  area.querySelectorAll('.esp').forEach(e=>e.remove());
   if(!G.team.length){if(msg)msg.style.display='';return;}
   if(msg)msg.style.display='none';
   G.team.forEach(emp=>{
-    const pc=projectsForMember(emp.id);
-    const overloaded=pc>=MAX_PROJECTS_PER_PERSON;
-    const div=document.createElement('div');
-    div.className='emp-sprite';
-    div.style.background=emp.color+'44';
-    div.style.borderColor=emp.color;
-    div.onclick=()=>showEmpInfo(emp.id);
-    div.innerHTML=`${emp.impostorLevel>65?'<div class="imp-badge">⚠</div>':''}${overloaded?'<div class="imp-badge" style="left:-6px;right:auto;border-color:#ffdf7f;color:#ffdf7f;background:#3a3a1a;">2P</div>':''}
-      <div class="av">${emp.avatar}</div><div class="en">${emp.name.split(' ')[0]}</div><div class="er">${emp.role.replace('Desenvolved','Dev').replace('Analista de ','').replace('Gerente de ','Ger.')}</div>`;
-    area.appendChild(div);
+    const pc=projOf(emp.id);
+    const ov=pc>=MAX_PROJ;
+    const hi=emp.imp>65;
+    const d=document.createElement('div');
+    d.className='esp';
+    d.style.background=emp.color+'44';
+    d.style.borderColor=emp.color;
+    d.onclick=()=>showEmpInfo(emp.id);
+    d.innerHTML=`${hi?`<div class="badge" style="background:#5a1a1a;border-color:#ff7f7f;color:#ff7f7f;">⚠</div>`:''}${ov?`<div class="badge" style="left:-6px;right:auto;background:#3a3a1a;border-color:#ffdf7f;color:#ffdf7f;">2P</div>`:''}
+      <div class="av">${emp.avatar}</div><div class="en">${emp.name.split(' ')[0]}</div><div class="er">${emp.role.slice(0,9)}</div>`;
+    area.appendChild(d);
   });
 }
 
-function renderCompanyStatus(){
-  const el=document.getElementById('company-status');
-  const eq=calcEquity();
-  const eqColor=eq<30?'#ff5050':eq>70?'#ffaa00':'#50ff50';
-  el.innerHTML=`<div style="background:#1e1610;border:2px solid #7a6a40;padding:6px;margin-bottom:6px;">
-    <div style="font-size:11px;color:#c0a060;margin-bottom:3px;">EQUIDADE: <strong style="color:${eqColor}">${eq}% ♀</strong> ${eq<30?'⚠️ Isolamento':eq>70?'⚠️ Desequilíbrio':'✅ Zona Ideal'}</div>
-    <div class="equity-bar-container"><div class="equity-bar-fill" style="width:${eq}%"></div><div class="equity-marker" style="left:30%"></div><div class="equity-marker" style="left:70%"></div></div>
+function renderStatus(){
+  const el=document.getElementById('cstatus');
+  if(!G.team.length){el.innerHTML='';return;}
+  const eq=calcEquidade();
+  const fp=calcFPct();
+  const eqColor=eq<30?'#ff5050':eq<50?'#ffaa00':'#50ff50';
+  el.innerHTML=`<div style="background:#1e1610;border:2px solid #7a6a40;padding:7px;margin-bottom:7px;">
+    <div style="font-size:13px;color:#c0a060;margin-bottom:4px;">⚖️ EQUIDADE DA EQUIPE: <strong style="color:${eqColor}">${eq}%</strong>
+      <span style="font-size:11px;color:#7a6a50;"> (♀ ${fp}% · ♂ ${100-fp}%)</span>
+      ${eq<25?'<span style="color:#ff5050;"> ⚠️ Desequilíbrio grave — inovação cai!</span>':eq>=50?'<span style="color:#50ff50;"> ✅ Zona ideal!</span>':'<span style="color:#ffaa00;"> → Aumente a diversidade!</span>'}
+    </div>
+    <div class="eqbar">
+      <div class="eqfill" style="left:0;width:${eq}%;background:linear-gradient(90deg,#ff5050,#ffdf50,#50ff50);"></div>
+      <div class="eqmark" style="left:50%;"></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:10px;color:#5a5a6a;margin-top:2px;"><span>0% — Desigual</span><span>50% — Ideal ★</span><span>100% — Equilibrada</span></div>
   </div>
   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:7px;">
-    ${[['👥',G.diversity,'#cf7fff','Div'],['💡',G.innovation,'#ffdf7f','Inov'],['⭐',G.reputation,'#7fbfff','Rep'],['❤️',G.morale,'#ff7fbf','Moral']].map(([i,v,c,l])=>`<div style="background:#1e1a2e;border:1px solid #4a3f2f;padding:4px;font-size:10px;text-align:center;"><div style="color:#7a6a50;">${i}${l}</div><div style="background:#2a2a3a;height:6px;margin:2px 0;"><div style="width:${v}%;height:100%;background:${c};"></div></div><div style="color:${c};">${v}%</div></div>`).join('')}
+    ${[['👥',G.diversity,'#cf7fff','Equidade'],['💡',G.innovation,'#ffdf7f','Inovação'],['⭐',G.reputation,'#7fbfff','Reputação'],['❤️',G.morale,'#ff7fbf','Moral']].map(([i,v,c,l])=>`<div style="background:#1e1a2e;border:1px solid #4a3f2f;padding:5px;font-size:11px;text-align:center;"><div style="color:#7a6a50;margin-bottom:2px;">${i} ${l}</div><div style="background:#2a2a3a;height:7px;margin:2px 0;"><div style="width:${v}%;height:100%;background:${c};"></div></div><div style="color:${c};">${v}%</div></div>`).join('')}
   </div>`;
 }
 
-function switchTab(tab){
+function swTab(tab){
   G.currentTab=tab;
   document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
   document.getElementById('tab-'+tab).classList.add('active');
@@ -361,453 +397,498 @@ function switchTab(tab){
 }
 
 function renderTab(tab){
-  const area=document.getElementById('content-area');
-  if(tab==='pessoal') area.innerHTML=renderPessoal();
-  else if(tab==='projetos') area.innerHTML=renderProjetos();
-  else if(tab==='criar-projeto') area.innerHTML=renderCriarProjeto();
-  else if(tab==='contratar') area.innerHTML=renderContratar();
-  else if(tab==='pesquisa') area.innerHTML=renderPesquisa();
-  else if(tab==='missoes') area.innerHTML=renderMissoes();
-  else if(tab==='stats') area.innerHTML=renderStats();
+  const a=document.getElementById('content');
+  if(tab==='pessoal') a.innerHTML=rPessoal();
+  else if(tab==='projetos') a.innerHTML=rProjetos();
+  else if(tab==='criar') a.innerHTML=rCriar();
+  else if(tab==='contratar') a.innerHTML=rContratar();
+  else if(tab==='pesquisa') a.innerHTML=rPesquisa();
+  else if(tab==='missoes') a.innerHTML=rMissoes();
+  else if(tab==='status') a.innerHTML=rStatusTab();
 }
 
-function renderPessoal(){
-  if(!G.team.length) return `<div class="panel"><div class="ptitle">GERENCIAMENTO DE EQUIPE</div><div style="color:#5a5a6a;font-size:13px;padding:16px;text-align:center;">Sem equipe. Vá até CONTRATAR!</div></div>`;
-  return `<div class="panel"><div class="ptitle">GERENCIAMENTO DE EQUIPE E CULTURA</div>`+
+function rPessoal(){
+  if(!G.team.length) return `<div class="panel"><div class="pt">PESSOAL</div><div style="color:#5a5a6a;font-size:14px;padding:16px;text-align:center;">Sem equipe. Vá em CONTRATAR!</div></div>`;
+  return `<div class="panel"><div class="pt">GERENCIAMENTO DE EQUIPE</div>`+
   G.team.map(emp=>{
-    const ic=emp.impostorLevel>70?'#ff5050':emp.impostorLevel>40?'#ffdf50':'#50ff50';
-    const pc=projectsForMember(emp.id);
-    const overloaded=pc>=MAX_PROJECTS_PER_PERSON;
-    return `<div style="background:#1e1a2e;border:2px solid ${emp.color};padding:8px;margin-bottom:6px;">
-      <div style="display:flex;align-items:flex-start;gap:7px;margin-bottom:5px;flex-wrap:wrap;">
-        <span style="font-size:24px;">${emp.avatar}</span>
+    const ic=emp.imp>70?'#ff5050':emp.imp>40?'#ffdf50':'#50ff50';
+    const pc=projOf(emp.id);const ov=pc>=MAX_PROJ;
+    // Only women can be promoted (reflecting real market barrier), and only show mentoring for women
+    const canPromote=!emp.isLeader;
+    return `<div style="background:#1e1a2e;border:2px solid ${emp.color};padding:8px;margin-bottom:7px;border-radius:1px;">
+      <div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
+        <span style="font-size:26px;flex-shrink:0;">${emp.avatar}</span>
         <div style="flex:1;min-width:80px;">
-          <div style="font-size:13px;color:#e0d8c0;">${emp.name}${emp.isLeader?' ⭐':''}</div>
-          <div style="font-size:11px;color:#7a9a7a;">${emp.role} · $${emp.salary}/sprint</div>
-          <div style="font-size:10px;color:${overloaded?'#ffdf7f':'#5a5a6a'};">Projetos: ${pc}/${MAX_PROJECTS_PER_PERSON} ${overloaded?'⚠️ Sobrecarregado':''}</div>
+          <div style="font-size:14px;color:#e0d8c0;">${emp.name}${emp.isLeader?' ⭐':''}</div>
+          <div style="font-size:12px;color:#7a9a7a;">${emp.role} · $${emp.salary.toLocaleString('pt-BR')}/sprint</div>
+          <div style="font-size:11px;color:#9a9070;margin-top:1px;">${ROLE_DESC[emp.role]||'Contribui para o progresso da empresa.'}</div>
+          <div style="font-size:11px;color:${ov?'#ffdf7f':'#5a5a6a'};margin-top:1px;">Projetos: ${pc}/${MAX_PROJ}${ov?' ⚠️ Sobrecarregado':''}</div>
         </div>
-        <div style="display:flex;gap:4px;flex-wrap:wrap;">
-          ${emp.impostorLevel>40?`<button class="pixel-btn btn-yellow" onclick="applyMentoria('${emp.id}')">🤝 $500</button>`:''}
-          ${emp.gender==='f'&&!emp.isLeader?`<button class="pixel-btn btn-purple" onclick="promoteLeader('${emp.id}')">⬆ Promover</button>`:''}
-          <button class="pixel-btn btn-red" onclick="fireEmployee('${emp.id}')" style="font-size:10px;">✕</button>
+        <div style="display:flex;gap:4px;flex-wrap:wrap;flex-shrink:0;">
+          ${emp.gender==='f'&&emp.imp>40?`<button class="pbtn y" onclick="doMentoria('${emp.id}')">🤝 $500</button>`:''}
+          ${canPromote?`<button class="pbtn p" onclick="doPromote('${emp.id}')">⬆ Promover</button>`:'<span style="font-size:11px;color:#7a6a50;padding:5px 4px;">⭐ Líder</span>'}
+          <button class="pbtn r" onclick="doFire('${emp.id}')" style="font-size:12px;">✕</button>
         </div>
       </div>
-      ${skillBars(emp.skills)}
-      <div class="prog-bar" style="margin-top:3px;"><div class="prog-label" style="color:#ff9f9f;">Sínd.Impostor:</div><div class="prog-bg"><div class="prog-fill" style="width:${emp.impostorLevel}%;background:${ic};"></div></div><div class="prog-val" style="color:${ic};">${emp.impostorLevel}%</div></div>
+      ${skBars(emp.skills)}
+      ${emp.gender==='f'?`<div class="pb" style="margin-top:4px;"><div class="pl" style="color:#ff9f9f;font-size:12px;">Sínd.Impostor:</div><div class="pbg"><div class="pf" style="width:${emp.imp}%;background:${ic};"></div></div><div class="pv" style="color:${ic};">${emp.imp}%</div></div>`:'<div style="font-size:11px;color:#5a5a6a;margin-top:4px;">Síndrome do Impostor: N/A</div>'}
     </div>`;
   }).join('')+`</div>`;
 }
 
-function renderProjetos(){
-  if(!G.projects.length) return `<div class="panel"><div class="ptitle">PROJETOS ATIVOS</div><div style="color:#5a5a6a;font-size:13px;padding:16px;text-align:center;">Nenhum projeto. Vá em + PROJETO!</div></div>`;
-  return `<div class="panel"><div class="ptitle">PROJETOS ATIVOS</div>`+
+function rProjetos(){
+  if(!G.projects.length) return `<div class="panel"><div class="pt">PROJETOS ATIVOS</div><div style="color:#5a5a6a;font-size:14px;padding:16px;text-align:center;">Nenhum projeto ativo. Vá em + PROJETOS!</div></div>`;
+  return `<div class="panel"><div class="pt">PROJETOS ATIVOS</div>`+
   G.projects.map(p=>{
     const pct=Math.min(100,Math.round(p.progress));
     const pc=pct>70?'#7fff7f':pct>30?'#ffdf7f':'#ff7f7f';
-    const noTeam=p.assignedTeam.length===0;
-    const underMin=p.assignedTeam.length<p.minTeam;
-    const canPrioritize=!p.prioritizedThisSprint;
-    return `<div class="proj-card">
-      <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:5px;gap:6px;flex-wrap:wrap;">
-        <div><div style="font-size:13px;color:#e0d8c0;">${p.name}</div><div style="font-size:10px;color:#7a6a50;">${p.genre} · ${p.platform}</div></div>
+    const noTeam=p.team.length===0;
+    const under=p.team.length>0&&p.team.length<p.minTeam;
+    const canPrio=!p.prioUsed&&p.team.length>=p.minTeam;
+    return `<div class="panel" style="border-color:${p.col}33;">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+        <div><div style="font-size:14px;color:#e0d8c0;">${p.name}</div><div style="font-size:11px;color:#7a6a50;">${p.genre} · ${p.platform}</div></div>
         <div style="text-align:right;flex-shrink:0;">
-          <div style="font-size:11px;color:${p.diffColor};">● ${p.diffLabel}</div>
-          <div style="font-size:11px;color:#7fff7f;">$${p.value.toLocaleString('pt-BR')}</div>
-          <div style="font-size:11px;color:${p.deadline<=2?'#ff7f7f':'#7fbfff'};">⏱ ${p.deadline} sprints</div>
+          <div style="font-size:12px;color:${p.col};">● ${p.lb}</div>
+          <div style="font-size:12px;color:#7fff7f;">$${p.value.toLocaleString('pt-BR')}</div>
+          <div style="font-size:12px;color:${p.deadline<=2?'#ff7f7f':'#7fbfff'};">⏱ ${p.deadline} sprints</div>
         </div>
       </div>
-      <div class="prog-bar"><div class="prog-label">Progresso:</div><div class="prog-bg"><div class="prog-fill" style="width:${pct}%;background:${pc};"></div></div><div class="prog-val" style="color:${pc};">${pct}%</div></div>
-      ${noTeam?`<div style="font-size:11px;color:#ff7f7f;margin-bottom:4px;">⛔ Sem equipe alocada — projeto PARADO!</div>`:
-        underMin?`<div style="font-size:11px;color:#ffdf7f;margin-bottom:4px;">⚠️ Equipe: ${p.assignedTeam.length}/${p.minTeam} (abaixo do mínimo)</div>`:
-        `<div style="font-size:11px;color:#7a9a7a;margin-bottom:4px;">✅ Equipe: ${p.assignedTeam.length} pessoa(s) alocada(s)</div>`}
-      <div class="btn-row">
-        <button class="pixel-btn btn-blue" onclick="openAllocate('${p.id}')">👥 Alocar Equipe</button>
-        <button class="pixel-btn btn-green" onclick="prioritize('${p.id}')" ${canPrioritize?'':'disabled'} title="${canPrioritize?'Priorizar projeto (+8%)':'Já priorizado neste sprint'}">⚡${canPrioritize?'+8%':'✓Usada'}</button>
-        ${pct>=100?`<button class="pixel-btn btn-yellow" onclick="launchProject('${p.id}')">🚀 LANÇAR!</button>`:''}
-        <button class="pixel-btn btn-red" onclick="cancelProject('${p.id}')" style="font-size:11px;">✕ Cancelar</button>
+      <div class="pb"><div class="pl">Progresso:</div><div class="pbg"><div class="pf" style="width:${pct}%;background:${pc};"></div></div><div class="pv" style="color:${pc};">${pct}%</div></div>
+      ${noTeam?`<div style="font-size:12px;color:#ff7f7f;margin:4px 0;">⛔ Nenhum membro alocado — projeto PARADO!</div>`
+        :under?`<div style="font-size:12px;color:#ffdf7f;margin:4px 0;">⚠️ Equipe abaixo do mínimo (${p.team.length}/${p.minTeam})</div>`
+        :`<div style="font-size:12px;color:#7a9a7a;margin:4px 0;">✅ ${p.team.length} pessoa(s) alocada(s)</div>`}
+      <div class="row">
+        <button class="pbtn b" onclick="openAlloc('${p.id}')">👥 Alocar Equipe</button>
+        <button class="pbtn g" onclick="doPrio('${p.id}')" ${canPrio?'':'disabled'} title="${canPrio?'Priorizar (+8%)':p.prioUsed?'Já priorizado neste sprint':'Precisa de equipe mínima'}">⚡${p.prioUsed?'✓Usada':'+8%'}</button>
+        ${pct>=100?`<button class="pbtn y" onclick="doLaunch('${p.id}')">🚀 LANÇAR!</button>`:''}
+        <button class="pbtn r" onclick="doRemove('${p.id}')">🗑 Remover Projeto</button>
       </div>
     </div>`;
   }).join('')+`</div>`;
 }
 
-function renderCriarProjeto(){
-  if(!window._projOptions||window._rerollNeeded){
-    window._projOptions={easy:genProject('easy'),medium:genProject('medium'),hard:genProject('hard')};
-    window._rerollNeeded=false;
-  }
-  const o=window._projOptions;
-  const descs={easy:'Ideal para início. Receita rápida porém pequena.',medium:'Bom retorno. Exige atenção ao prazo.',hard:'Renda enorme! Exige tempo e equipe grande.'};
+// Proj options cache
+let _opts=null;
+function rCriar(){
+  if(!_opts) _opts={easy:genProj('easy'),medium:genProj('medium'),hard:genProj('hard')};
+  const descs={easy:'Ideal para o início. Renda rápida mas pequena.',medium:'Bom retorno. Atenção ao prazo.',hard:'Renda enorme! Exige equipe grande e muitos sprints.'};
   const icons={easy:'🟢',medium:'🟡',hard:'🔴'};
-  return `<div class="panel">
-    <div class="ptitle">SORTEIO DE NOVO PROJETO</div>
-    <div class="tip-box">💡 Cada projeto é único! Sem equipe alocada, o projeto não avança.</div>
-    <div class="proj-create-grid">
-      ${['easy','medium','hard'].map(k=>{const p=o[k];return `<div class="proj-option" style="border:3px solid ${p.diffColor};">
-        <div class="po-body">
-          <div style="font-size:12px;color:${p.diffColor};margin-bottom:3px;">${icons[k]} ${p.diffLabel}</div>
-          <div style="font-size:14px;color:#e0d8c0;margin-bottom:2px;">${p.name}</div>
-          <div style="font-size:10px;color:#7a6a50;margin-bottom:5px;">${p.genre} · ${p.platform}</div>
-          <div style="font-size:12px;color:#7fff7f;">💰 $${p.value.toLocaleString('pt-BR')}</div>
-          <div style="font-size:12px;color:#7fbfff;">⏱ ${p.totalSprints} sprints</div>
-          <div style="font-size:11px;color:#cfcfcf;margin:4px 0;">${descs[k]}</div>
-          <div style="font-size:11px;color:#ff9f7f;">👥 Mín. ${p.minTeam} pessoa(s)</div>
+  return `<div class="panel"><div class="pt">SORTEAR NOVO PROJETO</div>
+    <div class="tip">💡 Sem equipe alocada o projeto não avança. Aloque antes do próximo sprint!</div>
+    <div class="pgrid">
+      ${['easy','medium','hard'].map(k=>{const p=_opts[k];return `<div class="popt" style="border-color:${p.col};">
+        <div class="pb2">
+          <div style="font-size:13px;color:${p.col};margin-bottom:3px;">${icons[k]} ${p.lb}</div>
+          <div style="font-size:15px;color:#e0d8c0;margin-bottom:2px;">${p.name}</div>
+          <div style="font-size:11px;color:#7a6a50;margin-bottom:5px;">${p.genre} · ${p.platform}</div>
+          <div style="font-size:13px;color:#7fff7f;">💰 $${p.value.toLocaleString('pt-BR')}</div>
+          <div style="font-size:13px;color:#7fbfff;">⏱ ${p.total} sprints</div>
+          <div style="font-size:12px;color:#cfcfcf;margin:4px 0;">${descs[k]}</div>
+          <div style="font-size:12px;color:#ff9f7f;">👥 Mín. ${p.minTeam} pessoa(s)</div>
         </div>
-        <div class="po-btn"><button class="pixel-btn btn-green" style="width:100%;" onclick="startProject('${k}')">▶ INICIAR</button></div>
+        <div class="pf2"><button class="pbtn g" style="width:100%;" onclick="doStart('${k}')">▶ INICIAR</button></div>
       </div>`;}).join('')}
     </div>
-    <div style="text-align:center;"><button class="pixel-btn btn-gray" onclick="rerollProjects()">🎲 RESORTEIAR</button></div>
+    <div style="text-align:center;"><button class="pbtn gr" onclick="doReroll()">🎲 RESORTEIAR</button></div>
   </div>`;
 }
 
-function rerollProjects(){window._rerollNeeded=true;renderTab('criar-projeto');}
-function startProject(key){
-  const p=window._projOptions[key];
-  G.projects.push({...p,progress:0,deadline:p.totalSprints,assignedTeam:[],prioritizedThisSprint:false});
-  window._rerollNeeded=true;
-  showAlert('📋 Projeto "'+p.name+'" iniciado! Aloque a equipe antes do sprint.','success');
-  switchTab('projetos');
-}
-
-function renderContratar(){
-  if(!G.hiresAvailable.length) genHires();
-  return `<div class="panel">
-    <div class="ptitle">CANDIDATOS DISPONÍVEIS</div>
-    <div class="tip-box">💡 Candidatos são gerados aleatoriamente. Clique em 🎲 para novos perfis!</div>
+function rContratar(){
+  if(!G.hires.length) genHires();
+  return `<div class="panel"><div class="pt">CANDIDATOS DISPONÍVEIS</div>
+    <div class="tip">💡 Candidatos são gerados aleatoriamente. Clique em 🎲 GERAR NOVOS para ver outros perfis.</div>
     <div style="margin-bottom:8px;display:flex;gap:7px;align-items:center;flex-wrap:wrap;">
-      <button class="pixel-btn btn-gray" onclick="genHiresAndRender()">🎲 GERAR NOVOS</button>
-      <span style="font-size:11px;color:#7a6a50;">Saldo: <strong style="color:#7fff7f;">$${G.money.toLocaleString('pt-BR')}</strong></span>
+      <button class="pbtn gr" onclick="doGenHires()">🎲 GERAR NOVOS</button>
+      <span style="font-size:13px;color:#7a6a50;">Saldo: <strong style="color:#7fff7f;">$${G.money.toLocaleString('pt-BR')}</strong></span>
     </div>
-    <div class="hire-grid">
-      ${G.hiresAvailable.map(h=>`
-        <div class="hire-card" style="border-color:${h.color};">
-          <div class="hc-top">
+    <div class="hgrid">
+      ${G.hires.map(h=>`
+        <div class="hcard" style="border-color:${h.color};">
+          <div class="hbody">
             <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px;">
-              <div style="font-size:10px;color:${h.gender==='f'?'#cf7fff':'#7fbfff'};">${h.gender==='f'?'♀ MULHER':'♂ HOMEM'}</div>
-              <div style="font-size:10px;color:#ffdf7f;text-align:right;">CUSTO<br>$${h.cost.toLocaleString('pt-BR')}</div>
+              <div style="font-size:11px;color:${h.gender==='f'?'#cf7fff':'#7fbfff'};">${h.gender==='f'?'♀ MULHER':'♂ HOMEM'}</div>
+              <div style="font-size:11px;color:#ffdf7f;text-align:right;">CUSTO<br>$${h.cost.toLocaleString('pt-BR')}</div>
             </div>
-            <div style="font-size:26px;text-align:center;margin:3px 0;">${h.avatar}</div>
-            <div style="font-size:12px;color:#e0d8c0;">${h.name}</div>
-            <div style="font-size:10px;color:#7a9a7a;margin-bottom:5px;">${h.role}</div>
-            ${skillBars(h.skills)}
-            <div style="font-size:10px;color:#8a8070;border-top:1px solid #4a3f2f;padding-top:4px;margin-top:4px;">${h.desc}</div>
-            <div style="font-size:10px;color:#7a6a50;margin-top:3px;">Salário: $${h.salary}/sprint</div>
+            <div style="font-size:28px;text-align:center;margin:3px 0;">${h.avatar}</div>
+            <div style="font-size:13px;color:#e0d8c0;">${h.name}</div>
+            <div style="font-size:11px;color:#7a9a7a;margin-bottom:2px;">${h.role}</div>
+            <div style="font-size:10px;color:#8a7a60;margin-bottom:5px;border-bottom:1px solid #3a3a4a;padding-bottom:4px;">${ROLE_DESC[h.role]||''}</div>
+            ${skBars(h.skills)}
+            <div style="font-size:11px;color:#8a8070;margin-top:4px;">${h.desc}</div>
+            <div style="font-size:11px;color:#7a6a50;margin-top:3px;">Salário: $${h.salary.toLocaleString('pt-BR')}/sprint</div>
           </div>
-          <div class="hc-btn">
-            <button class="pixel-btn btn-green" style="width:100%;font-size:12px;" onclick="hireEmployee('${h.id}')">✅ CONTRATAR</button>
+          <div class="hfoot">
+            <button class="pbtn g" style="width:100%;font-size:13px;" onclick="doHire('${h.id}')">✅ CONTRATAR</button>
           </div>
         </div>`).join('')}
     </div>
   </div>`;
 }
 
-function renderPesquisa(){
-  return `<div class="panel">
-    <div class="ptitle">ÁRVORE DE TECNOLOGIA & LEGADO</div>
-    <div class="tip-box">💡 Ganhe +5 pesquisa/sprint por funcionária. Desbloqueie as pioneiras para bônus permanentes!</div>
-    <div class="research-timeline">
+function rPesquisa(){
+  const unlocked=G.pioneers.filter(p=>p.unlocked).length;
+  const total=G.pioneers.length;
+  return `<div class="panel"><div class="pt">PIONEIRAS DA COMPUTAÇÃO</div>
+    <div class="tip">💡 Pesquise as pioneiras para bônus permanentes e aprenda sua história! Você ganha +5 pesquisa/sprint por funcionária contratada.</div>
+    <div style="font-size:13px;color:#7a6a50;margin-bottom:8px;">Desbloqueadas: <strong style="color:#7fff7f;">${unlocked}/${total}</strong> · Pesquisa disponível: <strong style="color:#7fbfff;">${G.research} pts</strong></div>
+    <div class="rtl">
       ${G.pioneers.map(p=>`
-        <div class="pioneer-card ${p.unlocked?'unlocked':''}">
-          <div style="font-size:28px;margin-bottom:3px;">${p.avatar}</div>
-          <div style="font-size:11px;color:#ffdf7f;margin-bottom:1px;">${p.name}</div>
-          <div style="font-size:9px;color:#7a6a50;margin-bottom:3px;">${p.year}</div>
-          <div style="font-size:10px;color:#c0b0a0;margin-bottom:3px;min-height:24px;">${p.desc}</div>
-          ${p.unlocked?`<div style="font-size:10px;color:#7fff7f;">✅ ${p.bonus}</div>`:
-            `<div style="font-size:10px;color:#7fbfff;margin-bottom:3px;">🔬 ${p.cost} pts</div>
-             <button class="pixel-btn btn-blue" style="width:100%;font-size:10px;" onclick="researchPioneer('${p.id}')">PESQUISAR</button>`}
+        <div class="pc2 ${p.unlocked?'unlocked':''}">
+          <div style="font-size:30px;margin-bottom:3px;">${p.icon}</div>
+          <div style="font-size:12px;color:#ffdf7f;margin-bottom:1px;">${p.name}</div>
+          <div style="font-size:10px;color:#7a6a50;margin-bottom:3px;">${p.year}</div>
+          <div style="font-size:10px;color:#c0b0a0;margin-bottom:5px;min-height:40px;line-height:1.4;">${p.desc}</div>
+          ${p.unlocked
+            ?`<div style="font-size:10px;color:#7fff7f;padding:4px;background:#0a200a;border:1px solid #2a5a2a;">✅ ${p.bonus}</div>`
+            :`<div style="font-size:11px;color:#7fbfff;margin-bottom:4px;">🔬 Custo: ${p.cost} pts</div>
+              <button class="pbtn b" style="width:100%;font-size:11px;" onclick="doPioneer('${p.id}')">PESQUISAR</button>`}
         </div>`).join('')}
     </div>
-    <div style="font-size:11px;color:#7a6a50;margin-top:7px;">Pesquisa: <strong style="color:#7fbfff;">${G.research}</strong> pts</div>
   </div>`;
 }
 
-function renderMissoes(){
-  return `<div class="panel">
-    <div class="ptitle">MISSÕES DE IMPACTO</div>
-    <div class="mission-grid">
+function rMissoes(){
+  return `<div class="panel"><div class="pt">MISSÕES DE IMPACTO</div>
+    <div class="tip">💡 Complete missões e clique em COLETAR para receber os bônus!</div>
+    <div class="mgrid">
       ${G.missions.map(m=>{
-        const prog=Math.min(m.goal,m.getProgress());
+        const prog=Math.min(m.goal,missionProgress(m));
         const pct=Math.round(prog/m.goal*100);
-        return `<div class="mission-card" style="border-color:${m.completed?'#7fff7f':m.color};">
-          <div style="font-size:11px;color:#ffdf7f;margin-bottom:3px;">${m.completed?'✅ ':''} ${m.title}</div>
-          <div style="font-size:10px;color:#8a8070;margin-bottom:4px;">${m.desc}</div>
-          <div class="prog-bar"><div class="prog-bg" style="height:10px;"><div class="prog-fill" style="width:${pct}%;background:${m.completed?'#7fff7f':m.color};"></div></div><div class="prog-val" style="color:${m.completed?'#7fff7f':'#c0c0c0'};">${pct}%</div></div>
-          <div style="font-size:10px;color:#7fff7f;margin-top:3px;">🎁 ${m.bonus}</div>
+        const done=m.completed;const claimed=m.claimed;
+        return `<div class="mc" style="border-color:${claimed?'#4a4a4a':done?'#7fff7f':m.color};">
+          <div style="font-size:13px;color:${claimed?'#5a5a5a':done?'#7fff7f':'#ffdf7f'};margin-bottom:4px;">${claimed?'✅ ':done?'🎯 ':''} ${m.title}</div>
+          <div style="font-size:12px;color:${claimed?'#4a4a4a':'#8a8070'};margin-bottom:6px;">${m.desc}</div>
+          <div class="pb"><div class="pbg" style="height:11px;"><div class="pf" style="width:${pct}%;background:${claimed?'#3a3a3a':done?'#7fff7f':m.color};"></div></div><div class="pv" style="color:${claimed?'#4a4a4a':done?'#7fff7f':'#c0c0c0'};">${prog}/${m.goal}</div></div>
+          <div style="font-size:11px;color:${claimed?'#4a4a4a':'#7fff7f'};margin-top:4px;">🎁 ${m.bonus}</div>
+          ${done&&!claimed?`<button class="pbtn g" style="width:100%;margin-top:6px;font-size:13px;" onclick="claimMission('${m.id}')">⬇ COLETAR BÔNUS</button>`:''}
+          ${claimed?`<div style="font-size:11px;color:#4a5a4a;margin-top:4px;">Bônus coletado ✓</div>`:''}
         </div>`;}).join('')}
     </div>
   </div>`;
 }
 
-function renderStats(){
+function rStatusTab(){
   const wf=G.team.filter(e=>e.gender==='f');
   const wm=G.team.filter(e=>e.gender==='m');
   const sF=wf.length?Math.round(wf.reduce((s,e)=>s+e.salary,0)/wf.length):0;
   const sM=wm.length?Math.round(wm.reduce((s,e)=>s+e.salary,0)/wm.length):0;
   const gap=sM-sF;const gc=gap>800?'#ff5050':gap>0?'#ffdf50':'#50ff50';
-  const totalSal=G.team.reduce((s,e)=>s+e.salary,0);
-  return `<div class="panel">
-    <div class="ptitle">ESTATÍSTICAS CORPORATIVAS</div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:7px;margin-bottom:9px;">
-      <div style="background:#1e1a2e;border:2px solid #4a3f2f;padding:7px;font-size:11px;">
-        <div style="color:#7a6a50;margin-bottom:3px;">💰 FINANÇAS</div>
+  const totSal=G.team.reduce((s,e)=>s+e.salary,0);
+  return `<div class="panel"><div class="pt">RELATÓRIO DE STATUS</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:7px;margin-bottom:10px;">
+      <div style="background:#1e1a2e;border:2px solid #4a3f2f;padding:8px;font-size:13px;">
+        <div style="color:#7a6a50;margin-bottom:4px;font-size:12px;">💰 FINANÇAS</div>
         <div>Saldo: <strong style="color:#7fff7f;">$${G.money.toLocaleString('pt-BR')}</strong></div>
-        <div>Salários/sprint: <strong style="color:#ff7f7f;">-$${totalSal.toLocaleString('pt-BR')}</strong></div>
+        <div>Salários/sprint: <strong style="color:#ff7f7f;">-$${totSal.toLocaleString('pt-BR')}</strong></div>
         <div>Fãs: <strong style="color:#ff7fbf;">${G.fans.toLocaleString('pt-BR')}</strong></div>
       </div>
-      <div style="background:#1e1a2e;border:2px solid #4a3f2f;padding:7px;font-size:11px;">
-        <div style="color:#7a6a50;margin-bottom:3px;">👥 EQUIPE</div>
+      <div style="background:#1e1a2e;border:2px solid #4a3f2f;padding:8px;font-size:13px;">
+        <div style="color:#7a6a50;margin-bottom:4px;font-size:12px;">👥 EQUIPE</div>
         <div>Total: <strong>${G.team.length}</strong></div>
         <div>♀ <strong style="color:#cf7fff;">${wf.length}</strong> · ♂ <strong style="color:#7fbfff;">${wm.length}</strong></div>
         <div>Líderes: <strong style="color:#ffdf7f;">${G.team.filter(e=>e.isLeader).length}</strong></div>
       </div>
-      <div style="background:#1e1a2e;border:2px solid #4a3f2f;padding:7px;font-size:11px;">
-        <div style="color:#7a6a50;margin-bottom:3px;">⚖️ GAP SALARIAL</div>
-        <div>♀ Média: <strong style="color:#cf7fff;">${sF?'$'+sF:'--'}</strong></div>
-        <div>♂ Média: <strong style="color:#7fbfff;">${sM?'$'+sM:'--'}</strong></div>
-        ${gap&&sF?`<div style="color:${gc};">Gap: $${Math.abs(gap)} ${gap>0?'⚠️':'✅'}</div>`:''}
+      <div style="background:#1e1a2e;border:2px solid #4a3f2f;padding:8px;font-size:13px;">
+        <div style="color:#7a6a50;margin-bottom:4px;font-size:12px;">⚖️ GAP SALARIAL</div>
+        <div>♀ Média: <strong style="color:#cf7fff;">${sF?'$'+sF.toLocaleString('pt-BR'):'Sem mulheres'}</strong></div>
+        <div>♂ Média: <strong style="color:#7fbfff;">${sM?'$'+sM.toLocaleString('pt-BR'):'Sem homens'}</strong></div>
+        ${gap&&sF&&sM?`<div style="color:${gc};margin-top:3px;">Gap: $${Math.abs(gap)} ${gap>0?'⚠️ Risco escândalo':'✅ Equidade salarial'}</div>`:''}
       </div>
-      <div style="background:#1e1a2e;border:2px solid #4a3f2f;padding:7px;font-size:11px;">
-        <div style="color:#7a6a50;margin-bottom:3px;">📋 PROJETOS</div>
+      <div style="background:#1e1a2e;border:2px solid #4a3f2f;padding:8px;font-size:13px;">
+        <div style="color:#7a6a50;margin-bottom:4px;font-size:12px;">📋 PROJETOS</div>
         <div>Ativos: <strong style="color:#ffdf7f;">${G.projects.length}</strong></div>
         <div>Valor total: <strong style="color:#7fff7f;">$${G.projects.reduce((s,p)=>s+p.value,0).toLocaleString('pt-BR')}</strong></div>
         <div>Pesquisa: <strong style="color:#7fbfff;">${G.research} pts</strong></div>
       </div>
     </div>
-    ${[['👥 Diversidade',G.diversity,'#cf7fff'],['💡 Inovação',G.innovation,'#ffdf7f'],['⭐ Reputação',G.reputation,'#7fbfff'],['❤️ Moral',G.morale,'#ff7fbf']].map(([l,v,c])=>`<div class="prog-bar"><div class="prog-label" style="width:105px;">${l}</div><div class="prog-bg"><div class="prog-fill" style="width:${v}%;background:${c};"></div></div><div class="prog-val" style="color:${c};">${v}%</div></div>`).join('')}
+    ${[['👥 Equidade',G.diversity,'#cf7fff'],['💡 Inovação',G.innovation,'#ffdf7f'],['⭐ Reputação',G.reputation,'#7fbfff'],['❤️ Moral',G.morale,'#ff7fbf']].map(([l,v,c])=>`<div class="pb"><div class="pl" style="width:105px;font-size:13px;">${l}</div><div class="pbg"><div class="pf" style="width:${v}%;background:${c};"></div></div><div class="pv" style="color:${c};">${v}%</div></div>`).join('')}
+    <div style="margin-top:10px;">
+      <div style="font-size:12px;color:#7a6a50;margin-bottom:5px;">Síndrome do Impostor por funcionária:</div>
+      ${wf.length?wf.map(e=>{const c=e.imp>70?'#ff5050':e.imp>40?'#ffdf50':'#50ff50';return `<div class="pb"><div class="pl" style="font-size:12px;">${e.name.split(' ')[0]}:</div><div class="pbg"><div class="pf" style="width:${e.imp}%;background:${c};"></div></div><div class="pv" style="color:${c};">${e.imp}%</div></div>`;}).join(''):'<div style="font-size:12px;color:#5a5a6a;">Sem funcionárias na equipe.</div>'}
+    </div>
   </div>`;
 }
 
 // ACTIONS
-function hireEmployee(id){
-  const h=G.hiresAvailable.find(x=>x.id===id);
-  if(!h) return;
-  if(G.money<h.cost){showAlert('💸 Saldo insuficiente!','danger');return;}
+function doHire(id){
+  const h=G.hires.find(x=>x.id===id);if(!h)return;
+  if(G.money<h.cost){showAlert('💸 Saldo insuficiente para contratar!','danger');return;}
   G.money-=h.cost;
   G.team.push({...h});
-  G.hiresAvailable=G.hiresAvailable.filter(x=>x.id!==id);
-  updateDiversity();updateMissions();
+  G.hires=G.hires.filter(x=>x.id!==id);
+  updateAll();render();
   showAlert('✅ '+h.name+' contratada(o)!','success');
-  if(h.gender==='f'&&G.team.filter(e=>e.gender==='f').length===1) setTimeout(()=>triggerEvent('primeira_mulher'),600);
-  render();
+  if(h.gender==='f'&&G.team.filter(e=>e.gender==='f').length===1) setTimeout(()=>showModal('BEM-VINDA À EQUIPE!','👩‍💻 Primeira funcionária contratada!\n\nEla pode ter Síndrome do Impostor alta — fenômeno real documentado na indústria de tecnologia.\n\nInvista em mentoria (aba PESSOAL) para reduzir a insegurança e aumentar a produtividade!',[{lb:'✅ Entendido!',cls:'g',act:()=>{}}]),500);
 }
-function genHiresAndRender(){genHires();renderTab('contratar');}
+function doGenHires(){genHires();renderTab('contratar');}
 
-function applyMentoria(id){
+function doMentoria(id){
   if(G.money<500){showAlert('💸 Saldo insuficiente!','danger');return;}
-  G.money-=500;
-  const emp=G.team.find(e=>e.id===id);
-  const prev=emp.impostorLevel;
-  emp.impostorLevel=Math.max(5,emp.impostorLevel-30);
-  G.morale=Math.min(100,G.morale+5);
-  showAlert('🤝 Mentoria: '+prev+'% → '+emp.impostorLevel+'%','success');
-  updateMissions();render();
+  const emp=G.team.find(e=>e.id===id);if(!emp||emp.gender!=='f')return;
+  G.money-=500;const prev=emp.imp;
+  emp.imp=Math.max(5,emp.imp-30);G.morale=cap(G.morale+5);
+  updateAll();render();
+  showAlert(`🤝 Mentoria: Impostor ${prev}% → ${emp.imp}%`,'success');
 }
-function promoteLeader(id){
-  const emp=G.team.find(e=>e.id===id);if(!emp)return;
-  emp.isLeader=true;G.innovation=Math.min(100,G.innovation+5);G.reputation=Math.min(100,G.reputation+3);
-  showAlert('⭐ '+emp.name+' promovida! Inovação +5%','success');
-  updateMissions();render();
+
+function doPromote(id){
+  const emp=G.team.find(e=>e.id===id);if(!emp||emp.isLeader)return;
+  emp.isLeader=true;G.innovation=cap(G.innovation+5);G.reputation=cap(G.reputation+3);
+  updateAll();render();
+  showAlert(`⭐ ${emp.name} promovida(o) à liderança! Inovação +5%`,'success');
 }
-function fireEmployee(id){
+
+function doFire(id){
   const emp=G.team.find(e=>e.id===id);if(!emp)return;
-  showModal('DEMITIR FUNCIONÁRIO','Demitir '+emp.name+'? Moral da equipe cairá -10%.',[
-    {label:'✅ Confirmar demissão',action:()=>{
+  showModal('CONFIRMAR DEMISSÃO',`Deseja demitir ${emp.name}?\n\nO moral da equipe cairá -10%.`,[
+    {lb:'✅ Confirmar demissão',cls:'r',act:()=>{
       G.team=G.team.filter(e=>e.id!==id);
-      G.projects.forEach(p=>p.assignedTeam=p.assignedTeam.filter(x=>x!==id));
-      G.morale=Math.max(10,G.morale-10);updateDiversity();updateMissions();
-      showAlert('👋 '+emp.name+' demitida(o). Moral -10%.','info');render();}},
-    {label:'❌ Cancelar',action:()=>{}},
+      G.projects.forEach(p=>p.team=p.team.filter(x=>x!==id));
+      G.morale=cap(G.morale-10);updateAll();render();
+      showAlert(`👋 ${emp.name} demitida(o). Moral -10%.`,'info');
+    }},
+    {lb:'❌ Cancelar',cls:'gr',act:()=>{}},
   ]);
 }
 
-function prioritize(pid){
+function doPrio(pid){
+  const p=G.projects.find(x=>x.id===pid);if(!p)return;
+  if(p.prioUsed){showAlert('⚡ Priorização já usada neste sprint!','danger');return;}
+  if(p.team.length<p.minTeam){showAlert('⚠️ Equipe insuficiente para priorizar!','danger');return;}
+  p.prioUsed=true;p.progress=Math.min(100,p.progress+8);
+  renderTab('projetos');showAlert('⚡ Priorizado! +8% (1x por sprint)','info');
+}
+
+function openAlloc(pid){
+  if(!G.team.length){showAlert('Sem equipe para alocar!','danger');return;}
   const p=G.projects.find(x=>x.id===pid);
-  if(!p||p.prioritizedThisSprint){showAlert('⚡ Priorização já usada neste sprint!','danger');return;}
-  p.prioritizedThisSprint=true;
-  p.progress=Math.min(100,p.progress+8);
-  showAlert('⚡ "'+p.name+'" priorizado! +8% (1x por sprint)','info');
+  // Render allocation inside modal with checkboxes
+  const rows=G.team.map(emp=>{
+    const inP=p.team.includes(emp.id);
+    const pc=projOf(emp.id);
+    const full=!inP&&pc>=MAX_PROJ;
+    return `<div style="display:flex;align-items:center;gap:8px;padding:6px;background:${inP?'#0a200a':'#1e1a2e'};border:1px solid ${inP?'#3a7a3a':'#4a3f2f'};margin-bottom:4px;">
+      <span style="font-size:18px;">${emp.avatar}</span>
+      <div style="flex:1;min-width:0;">
+        <div style="font-size:13px;color:#e0d8c0;">${emp.name}</div>
+        <div style="font-size:11px;color:#7a9a7a;">${emp.role}</div>
+        <div style="font-size:10px;color:${full?'#ff7f7f':'#5a5a6a'};">Projetos: ${pc}/${MAX_PROJ}${full?' ⛔':''}</div>
+      </div>
+      <button class="pbtn ${inP?'r':'g'}" onclick="toggleAlloc('${pid}','${emp.id}')" ${full?'disabled':''} style="font-size:12px;flex-shrink:0;">${inP?'− Remover':'+ Alocar'}</button>
+    </div>`;
+  }).join('');
+  const content=`<div style="margin-bottom:6px;font-size:12px;color:#7a6a50;">Projeto: <strong style="color:#e0d8c0;">${p.name}</strong> · Mín. ${p.minTeam} pessoa(s) · Alocados: <strong style="color:#7fff7f;">${p.team.length}</strong></div>${rows}`;
+  document.getElementById('mtitle').textContent='ALOCAR EQUIPE';
+  document.getElementById('mdesc').textContent='';
+  document.getElementById('mdesc').innerHTML=content;
+  document.getElementById('mchoices').innerHTML='';
+  document.getElementById('modal').style.display='flex';
+  G.pendingEvent=null;
+}
+
+function toggleAlloc(pid,eid){
+  const p=G.projects.find(x=>x.id===pid);if(!p)return;
+  if(p.team.includes(eid)){
+    p.team=p.team.filter(x=>x!==eid);
+  } else {
+    if(projOf(eid)>=MAX_PROJ){showAlert('Funcionário já está em 2 projetos!','danger');return;}
+    p.team.push(eid);
+  }
+  // Re-render alloc modal in place
+  openAlloc(pid);
   renderTab('projetos');
 }
 
-function openAllocate(pid){
-  if(!G.team.length){showAlert('Sem equipe para alocar!','danger');return;}
-  const p=G.projects.find(x=>x.id===pid);
-  showModal('ALOCAR EQUIPE — '+p.name,
-    'Selecione membros (máx. '+MAX_PROJECTS_PER_PERSON+' projetos por pessoa):',
-    G.team.map(emp=>{
-      const inProject=p.assignedTeam.includes(emp.id);
-      const pc=projectsForMember(emp.id);
-      const full=!inProject&&pc>=MAX_PROJECTS_PER_PERSON;
-      return {
-        label:`${inProject?'✅':'   '} ${emp.avatar} ${emp.name} (${emp.role})${full?' ⛔ Sobrecarregado':''}`,
-        disabled:full,
-        action:()=>{
-          if(full){showAlert(emp.name+' já está em '+MAX_PROJECTS_PER_PERSON+' projetos!','danger');return;}
-          if(inProject) p.assignedTeam=p.assignedTeam.filter(x=>x!==emp.id);
-          else p.assignedTeam.push(emp.id);
-          showAlert('Equipe de "'+p.name+'" atualizada.','info');
-          renderTab('projetos');
-        }
-      };
-    })
-  );
+function doLaunch(pid){
+  const p=G.projects.find(x=>x.id===pid);if(!p)return;
+  G.money+=p.value;G.fans+=Math.floor(p.value/50);G.reputation=cap(G.reputation+8);
+  G.projects=G.projects.filter(x=>x.id!==pid);
+  updateAll();render();
+  showAlert(`🚀 "${p.name}" lançado! +$${p.value.toLocaleString('pt-BR')} | +${Math.floor(p.value/50)} fãs!`,'success');
 }
 
-function launchProject(pid){
-  const p=G.projects.find(x=>x.id===pid);
-  G.money+=p.value;G.fans+=Math.floor(p.value/50);G.reputation=Math.min(100,G.reputation+8);
-  showAlert('🚀 "'+p.name+'" lançado! +$'+p.value.toLocaleString('pt-BR'),'success');
-  G.projects=G.projects.filter(x=>x.id!==pid);render();
-}
-function cancelProject(pid){
-  const p=G.projects.find(x=>x.id===pid);
-  showModal('CANCELAR PROJETO','Cancelar "'+p.name+'" vai custar -5 reputação. Confirmar?',[
-    {label:'✅ Cancelar projeto',action:()=>{G.projects=G.projects.filter(x=>x.id!==pid);G.reputation=Math.max(5,G.reputation-5);showAlert('Projeto cancelado.','info');render();}},
-    {label:'❌ Manter projeto',action:()=>{}},
+function doRemove(pid){
+  const p=G.projects.find(x=>x.id===pid);if(!p)return;
+  showModal('REMOVER PROJETO',`Deseja remover "${p.name}"?\n\nEssa ação vai cancelar o desenvolvimento e custar -5 de reputação.`,[
+    {lb:'🗑 Remover projeto',cls:'r',act:()=>{G.projects=G.projects.filter(x=>x.id!==pid);G.reputation=cap(G.reputation-5);updateAll();render();showAlert('Projeto removido. Reputação -5.','info');}},
+    {lb:'❌ Manter',cls:'gr',act:()=>{}},
   ]);
 }
 
-function researchPioneer(pid){
-  const p=G.pioneers.find(x=>x.id===pid);
-  if(p.unlocked){showAlert('Já pesquisada!','info');return;}
-  if(G.research<p.cost){showAlert('🔬 Precisa de '+p.cost+' pts. Atual: '+G.research,'danger');return;}
-  G.research-=p.cost;p.unlocked=true;p.apply();
-  showAlert('🏛️ '+p.name+' desbloqueada! '+p.bonus,'success');render();
+function doStart(key){
+  const p=_opts[key];if(!p)return;
+  G.projects.push({...p,progress:0,deadline:p.total,team:[],prioUsed:false});
+  _opts=null;
+  showAlert(`📋 "${p.name}" iniciado! Aloque a equipe antes do próximo sprint.`,'success');
+  swTab('projetos');
+}
+function doReroll(){_opts=null;renderTab('criar');}
+
+function doPioneer(pid){
+  const p=G.pioneers.find(x=>x.id===pid);if(!p||p.unlocked)return;
+  if(G.research<p.cost){showAlert(`🔬 Precisa de ${p.cost} pts. Você tem ${G.research}.`,'danger');return;}
+  G.research-=p.cost;p.unlocked=true;p.effect();
+  updateAll();render();
+  showAlert(`🏛️ ${p.name} desbloqueada! ${p.bonus}`,'success');
+}
+
+function claimMission(id){
+  const m=G.missions.find(x=>x.id===id);
+  if(!m||!m.completed||m.claimed)return;
+  m.claimed=true;m.onClaim&&m.onClaim();
+  updateAll();render();
+  showAlert(`🎁 Bônus coletado: ${m.bonus}`,'success');
 }
 
 function nextSprint(){
-  // Reset prioritization flags
-  G.projects.forEach(p=>p.prioritizedThisSprint=false);
-  G.sprintPrioritized={};
+  // Reset prioritize flags
+  G.projects.forEach(p=>p.prioUsed=false);
 
-  const salaries=G.team.reduce((s,e)=>s+e.salary,0);
-  if(salaries>G.money&&G.team.length>0) showAlert('⚠️ Saldo insuficiente para salários!','danger');
-  G.money=Math.max(0,G.money-salaries);
+  // Salaries
+  const sal=G.team.reduce((s,e)=>s+e.salary,0);
+  if(sal>G.money&&G.team.length) showAlert('⚠️ Saldo insuficiente para pagar salários!','danger');
+  G.money=Math.max(0,G.money-sal);
 
   // Research from female employees
-  const wf=G.team.filter(e=>e.gender==='f').length;
-  G.research+=wf*5+2;
+  G.research+=G.team.filter(e=>e.gender==='f').length*5+2;
 
-  // Project progress — only if team allocated
+  // Project progress
   G.projects.forEach(p=>{
-    if(p.assignedTeam.length===0){
-      // No team: project does NOT advance
+    if(p.team.length===0){
       p.deadline=Math.max(0,p.deadline-1);
-      if(p.deadline<=0&&p.progress<100){
-        showAlert('⏰ "'+p.name+'" expirou sem equipe! -8 reputação.','danger');
-        G.reputation=Math.max(5,G.reputation-8);
-        G.projects=G.projects.filter(x=>x.id!==p.id);
-      }
+      if(p.deadline<=0&&p.progress<100){showAlert(`⏰ "${p.name}" expirou sem equipe!`,'danger');G.reputation=cap(G.reputation-8);G.projects=G.projects.filter(x=>x.id!==p.id);}
       return;
     }
-    // Base progress per sprint based on totalSprints + team size bonus
-    const base=100/p.totalSprints;
-    const teamBonus=Math.min(p.assignedTeam.length*2,10);
-    const overloadPenalty=p.assignedTeam.filter(id=>projectsForMember(id)>=MAX_PROJECTS_PER_PERSON).length*3;
-    p.progress=Math.min(100,p.progress+base+teamBonus-overloadPenalty);
+    const base=100/p.total;
+    const bonus=Math.min(p.team.length*1.5,10);
+    const penalty=p.team.filter(id=>projOf(id)>=MAX_PROJ).length*2;
+    p.progress=Math.min(100,p.progress+base+bonus-penalty);
     p.deadline=Math.max(0,p.deadline-1);
-    if(p.deadline<=0&&p.progress<100){
-      showAlert('⏰ "'+p.name+'" atrasou! Reputação -8.','danger');
-      G.reputation=Math.max(5,G.reputation-8);
-    }
+    if(p.deadline<=0&&p.progress<100){showAlert(`⏰ "${p.name}" atrasou! Reputação -8.`,'danger');G.reputation=cap(G.reputation-8);}
   });
 
-  // Impostor drift for women
-  G.team.forEach(e=>{if(e.gender==='f') e.impostorLevel=Math.min(100,e.impostorLevel+4);});
+  // Impostor drift only for women
+  G.team.filter(e=>e.gender==='f').forEach(e=>e.imp=Math.min(100,e.imp+4));
 
   // Stats
-  const eq=calcEquity();
-  if(eq>=40&&eq<=60){G.morale=Math.min(100,G.morale+2);G.innovation=Math.min(100,G.innovation+1);}
-  else{G.morale=Math.max(5,G.morale-2);}
   G.fans+=Math.floor(G.morale/12)+Math.floor(G.diversity/25);
 
-  // Wage gap scandal
-  const wfTeam=G.team.filter(e=>e.gender==='f');
-  const wmTeam=G.team.filter(e=>e.gender==='m');
-  if(wfTeam.length&&wmTeam.length){
-    const sF2=wfTeam.reduce((s,e)=>s+e.salary,0)/wfTeam.length;
-    const sM2=wmTeam.reduce((s,e)=>s+e.salary,0)/wmTeam.length;
-    if(sM2-sF2>1200){G.reputation=Math.max(5,G.reputation-8);G.fans=Math.max(0,G.fans-40);showAlert('📰 ESCÂNDALO salarial! Reputação -8%','danger');}
+  // Wage gap scandal: only trigger if BOTH genders present
+  const wf2=G.team.filter(e=>e.gender==='f');
+  const wm2=G.team.filter(e=>e.gender==='m');
+  if(wf2.length&&wm2.length){
+    const sF=wf2.reduce((s,e)=>s+e.salary,0)/wf2.length;
+    const sM=wm2.reduce((s,e)=>s+e.salary,0)/wm2.length;
+    if(sM-sF>1200){G.reputation=cap(G.reputation-8);G.fans=Math.max(0,G.fans-40);showAlert('📰 ESCÂNDALO: Gap salarial denunciado! Reputação -8%','danger');}
   }
 
   G.monthIdx=(G.monthIdx+1)%12;
   if(G.monthIdx===0) G.year++;
   G.sprint++;G.tipIdx++;
-  updateDiversity();updateMissions();
-  if(G.sprint%3===0&&G.team.length>0) triggerRandomEvent();
+  updateAll();
+  // Random event: only trigger if conditions are met
+  if(G.sprint%3===0&&G.team.length>0) triggerEvent();
   render();
-  showAlert('⏩ Sprint '+G.sprint+'! Salários: -$'+salaries.toLocaleString('pt-BR'),'info');
+  showAlert(`⏩ Sprint ${G.sprint} iniciado! Salários: -$${sal.toLocaleString('pt-BR')}`,'info');
 }
 
-function triggerRandomEvent(){
-  const evs=[
-    {title:'SUGESTÃO DE FUNCIONÁRIA',desc:'Uma desenvolvedora sugeriu otimizar o fluxo de onboarding. O que você faz?',choices:[
-      {label:'✅ Aceitar (+inovação +moral)',action:()=>{G.innovation=Math.min(100,G.innovation+8);G.morale=Math.min(100,G.morale+5);showAlert('💡 Sugestão aceita! Inovação +8%','success');}},
-      {label:'❌ Ignorar (viés -moral)',action:()=>{G.biasScore+=10;G.morale=Math.max(5,G.morale-8);showAlert('⚠️ Alerta de viés! Moral -8%','danger');}},
-    ]},
-    {title:'TREINAMENTO DE LIDERANÇA',desc:'Treinamento para líderes femininas por $800. Aceitar?',choices:[
-      {label:'✅ Investir ($800)',action:()=>{if(G.money>=800){G.money-=800;G.team.filter(e=>e.gender==='f').forEach(e=>e.impostorLevel=Math.max(5,e.impostorLevel-20));showAlert('🎓 Impostor -20% para todas!','success');}else showAlert('💸 Saldo insuficiente!','danger');}},
-      {label:'❌ Recusar',action:()=>showAlert('Oportunidade perdida.','info')},
-    ]},
-    {title:'CANDIDATA EXCEPCIONAL',desc:'Engenheira Sênior com PhD candidatou-se. Salário: $5.500/sprint. Contratar?',choices:[
-      {label:'✅ Contratar ($6.000 custo)',action:()=>{if(G.money>=6000){G.money-=6000;const c=genCandidate();c.gender='f';c.salary=5500;c.skills={prog:9,criativ:8,lider:7,exp:9};c.name='Dra. '+pick(FN)+' '+pick(LN);c.role='Engenheira Sênior IA';c.avatar='👩‍🔬';G.team.push(c);G.innovation=Math.min(100,G.innovation+15);showAlert('🧠 Dra. contratada! Inovação +15%','success');updateDiversity();render();}else showAlert('💸 Saldo insuficiente!','danger');}},
-      {label:'💬 Negar (-diversidade)',action:()=>{G.diversity=Math.max(5,G.diversity-5);showAlert('Negociação injusta. Diversidade -5%.','danger');}},
-    ]},
-    {title:'CRISE DE BURNOUT',desc:'Uma funcionária (Impostor 90%+) está em risco de demissão. O que fazer?',choices:[
-      {label:'✅ Férias remuneradas (-$1.000)',action:()=>{if(G.money>=1000){G.money-=1000;const emp=G.team.find(e=>e.gender==='f'&&e.impostorLevel>70);if(emp){emp.impostorLevel=Math.max(20,emp.impostorLevel-50);showAlert('🌴 Férias concedidas! Burnout evitado.','success');}}else showAlert('💸 Saldo insuficiente!','danger');}},
-      {label:'❌ Ignorar (risco perda)',action:()=>{const emp=G.team.find(e=>e.gender==='f'&&e.impostorLevel>70);if(emp){G.team=G.team.filter(e=>e.id!==emp.id);G.morale=Math.max(5,G.morale-15);showAlert('😢 '+emp.name+' pediu demissão!','danger');updateDiversity();render();}}},
-    ]},
-  ];
-  const ev=evs[Math.floor(Math.random()*evs.length)];
+function triggerEvent(){
+  const wf=G.team.filter(e=>e.gender==='f');
+  const wm=G.team.filter(e=>e.gender==='m');
+  const wfHiImp=wf.filter(e=>e.imp>70);
+  const events=[];
+
+  // Only trigger female-specific events if women exist
+  if(wf.length>0){
+    events.push({title:'SUGESTÃO DE FUNCIONÁRIA',desc:`${wf[0].name} sugeriu otimizar o fluxo de onboarding do projeto. O que você faz?`,choices:[
+      {lb:'✅ Aceitar e implementar (+inovação +moral)',cls:'g',act:()=>{G.innovation=cap(G.innovation+8);G.morale=cap(G.morale+5);showAlert('💡 Sugestão aceita! Inovação +8% | Moral +5%','success');}},
+      {lb:'❌ Ignorar a sugestão (-viés, -moral)',cls:'r',act:()=>{G.biasScore+=10;G.morale=cap(G.morale-8);showAlert('⚠️ Alerta de viés discriminatório! Moral -8%','danger');}},
+    ]});
+    events.push({title:'TREINAMENTO DE LIDERANÇA',desc:'Uma organização oferece treinamento de liderança para a equipe feminina por $800. Aceitar?',choices:[
+      {lb:'✅ Investir ($800)',cls:'g',act:()=>{if(G.money>=800){G.money-=800;wf.forEach(e=>e.imp=Math.max(5,e.imp-20));showAlert('🎓 Treinamento! Impostor -20% para todas as funcionárias','success');}else showAlert('💸 Saldo insuficiente!','danger');}},
+      {lb:'❌ Recusar',cls:'gr',act:()=>showAlert('Oportunidade perdida.','info')},
+    ]});
+  }
+  if(wfHiImp.length>0){
+    const at=wfHiImp[0];
+    events.push({title:'CRISE DE BURNOUT',desc:`${at.name} está exausta (Síndrome do Impostor ${at.imp}%) e pode pedir demissão. O que fazer?`,choices:[
+      {lb:'✅ Conceder férias remuneradas (-$1.000)',cls:'g',act:()=>{if(G.money>=1000){G.money-=1000;at.imp=Math.max(20,at.imp-50);showAlert('🌴 Férias concedidas! Burnout evitado.','success');}else showAlert('💸 Saldo insuficiente!','danger');}},
+      {lb:'❌ Ignorar (risco de perda)',cls:'r',act:()=>{G.team=G.team.filter(e=>e.id!==at.id);G.projects.forEach(p=>p.team=p.team.filter(x=>x!==at.id));G.morale=cap(G.morale-15);showAlert(`😢 ${at.name} pediu demissão! Moral -15%`,'danger');updateAll();render();}},
+    ]});
+  }
+
+  // Candidate event always available
+  events.push({title:'CANDIDATA EXCEPCIONAL',desc:'Engenheira Sênior com PhD em Inteligência Artificial candidatou-se à empresa. Salário pedido: $5.500/sprint. Contratar?',choices:[
+    {lb:'✅ Contratar (custo: $6.000)',cls:'g',act:()=>{if(G.money>=6000){G.money-=6000;const c=genCand();c.gender='f';c.salary=5500;c.skills={prog:9,criativ:8,lider:7,exp:9};c.name='Dra. '+pick(FN)+' '+pick(LN);c.role='Desenvolvedora Sênior';c.avatar='👩‍🔬';G.team.push(c);G.innovation=cap(G.innovation+15);updateAll();render();showAlert('🧠 PhD contratada! Inovação +15%','success');}else showAlert('💸 Saldo insuficiente!','danger');}},
+    {lb:'💬 Oferecer salário menor (-diversidade)',cls:'r',act:()=>{G.diversity=cap(G.diversity-5);showAlert('Negociação injusta. Equidade -5%.','danger');}},
+  ]});
+
+  if(!events.length) return;
+  const ev=events[Math.floor(Math.random()*events.length)];
   showModal(ev.title,ev.desc,ev.choices);
 }
-function triggerEvent(type){
-  if(type==='primeira_mulher') showModal('BEM-VINDA À EQUIPE!','👩‍💻 Primeira funcionária contratada!\n\nEla pode ter Síndrome do Impostor alta. Invista em mentoria na aba PESSOAL para transformar insegurança em lealdade e alta produtividade!',[{label:'✅ Entendido!',action:()=>{}}]);
-}
 
+// MODAL
 function showModal(title,desc,choices){
-  document.getElementById('modal-title').textContent=title;
-  document.getElementById('modal-desc').textContent=desc;
-  const el=document.getElementById('modal-choices');
-  el.innerHTML=choices.map((c,i)=>`<button class="pixel-btn ${i===0?'btn-green':i===1?'btn-red':'btn-gray'}" onclick="handleChoice(${i})" style="text-align:left;width:100%;" ${c.disabled?'disabled':''}>${c.label}</button>`).join('');
+  document.getElementById('mtitle').textContent=title;
+  document.getElementById('mdesc').textContent=desc;
+  document.getElementById('mchoices').innerHTML=choices.map((c,i)=>`<button class="pbtn ${c.cls||'gr'}" onclick="handleChoice(${i})" style="text-align:left;width:100%;">${c.lb}</button>`).join('');
   G.pendingEvent=choices;
-  document.getElementById('event-modal').style.display='flex';
+  document.getElementById('modal').style.display='flex';
 }
-function handleChoice(i){
-  if(G.pendingEvent&&G.pendingEvent[i]) G.pendingEvent[i].action();
-  G.pendingEvent=null;
-  document.getElementById('event-modal').style.display='none';
-  render();
-}
+function closeModal(){G.pendingEvent=null;document.getElementById('modal').style.display='none';}
+function handleChoice(i){if(G.pendingEvent&&G.pendingEvent[i])G.pendingEvent[i].act();closeModal();render();}
+
 function showEmpInfo(id){
   const emp=G.team.find(e=>e.id===id);if(!emp)return;
-  const pc=projectsForMember(emp.id);
-  showModal(emp.name.toUpperCase(),`${emp.avatar} ${emp.role}\n${emp.desc}\n\nSalário: $${emp.salary}/sprint\nSíndrome do Impostor: ${emp.impostorLevel}%\nProjetos ativos: ${pc}/${MAX_PROJECTS_PER_PERSON}${emp.isLeader?'\n⭐ Líder de equipe':''}`,
-    [{label:'✅ Fechar',action:()=>{}}]);
-}
-function showAlert(msg,type){
-  const area=document.getElementById('alert-area');
-  const t=document.createElement('div');
-  t.className='alert-toast'+(type==='success'?' success':type==='info'?' info':'');
-  t.textContent=msg;area.appendChild(t);setTimeout(()=>t.remove(),3200);
+  const pc=projOf(emp.id);
+  const projNames=G.projects.filter(p=>p.team.includes(id)).map(p=>p.name).join(', ')||'Nenhum';
+  showModal(emp.name.toUpperCase(),`${emp.avatar}  ${emp.role}\n\n${ROLE_DESC[emp.role]||''}\n${emp.desc}\n\nSalário: $${emp.salary.toLocaleString('pt-BR')}/sprint\nProjetos (${pc}/${MAX_PROJ}): ${projNames}${emp.gender==='f'?'\nSínd. Impostor: '+emp.imp+'%':''}\n${emp.isLeader?'⭐ Líder de equipe':''}`,
+    [{lb:'✅ Fechar',cls:'gr',act:()=>{}}]);
 }
 
+// ALERTS — swipeable
+function showAlert(msg,type){
+  const area=document.getElementById('alerts');
+  const t=document.createElement('div');
+  t.className='toast'+(type==='success'?' success':type==='info'?' info':'');
+  t.textContent=msg;
+  area.appendChild(t);
+  // Auto remove after 3.5s
+  const tid=setTimeout(()=>dismiss(t),3500);
+  // Swipe to dismiss
+  let startX=0,startT=0;
+  const onStart=e=>{startX=(e.touches?e.touches[0]:e).clientX;startT=Date.now();};
+  const onEnd=e=>{
+    const dx=(e.changedTouches?e.changedTouches[0]:e).clientX-startX;
+    if(Math.abs(dx)>50){clearTimeout(tid);dismiss(t);}
+  };
+  t.addEventListener('touchstart',onStart,{passive:true});
+  t.addEventListener('touchend',onEnd,{passive:true});
+  t.addEventListener('mousedown',onStart);
+  t.addEventListener('mouseup',onEnd);
+  t.title='Arraste para remover';
+}
+function dismiss(t){if(!t.parentNode)return;t.classList.add('removing');setTimeout(()=>t.parentNode&&t.parentNode.removeChild(t),260);}
+
 // TUTORIAL
-function showTutorial(){tutPage=0;renderTutStep();document.getElementById('tutorial-overlay').style.display='flex';}
+function showTut(){tutP=0;renderTutStep();document.getElementById('tover').style.display='flex';}
 function tutNav(dir){
-  tutPage=Math.max(0,Math.min(TUTORIAL_STEPS.length-1,tutPage+dir));
-  if(tutPage===TUTORIAL_STEPS.length-1&&dir===1){document.getElementById('tutorial-overlay').style.display='none';return;}
+  tutP=Math.max(0,Math.min(TUTORIAL_STEPS.length-1,tutP+dir));
+  if(tutP===TUTORIAL_STEPS.length-1&&dir===1){document.getElementById('tover').style.display='none';return;}
   renderTutStep();
 }
 function renderTutStep(){
-  const s=TUTORIAL_STEPS[tutPage];
-  document.getElementById('tut-content').innerHTML=`<div class="tut-step"><div class="tut-step-title">${s.title}</div><div class="tut-step-desc" style="white-space:pre-line;">${s.desc}</div></div>`;
-  document.getElementById('tut-counter').textContent=(tutPage+1)+'/'+TUTORIAL_STEPS.length;
-  document.getElementById('tut-prev').style.opacity=tutPage===0?0.3:1;
-  document.getElementById('tut-next').textContent=tutPage===TUTORIAL_STEPS.length-1?'✅ JOGAR!':'PRÓXIMO ▶';
+  const s=TUTORIAL_STEPS[tutP];
+  document.getElementById('tcontent').innerHTML=`<div class="tstep"><div class="tshead">${s.h}</div><div class="tsdesc" style="white-space:pre-line;">${s.d}</div></div>`;
+  document.getElementById('tcount').textContent=`${tutP+1}/${TUTORIAL_STEPS.length}`;
+  document.getElementById('tprev').style.opacity=tutP===0?0.3:1;
+  document.getElementById('tnext').textContent=tutP===TUTORIAL_STEPS.length-1?'✅ JOGAR!':'PRÓXIMO ▶';
 }
 
-// Expose
-['switchTab','hireEmployee','genHiresAndRender','applyMentoria','promoteLeader','fireEmployee','prioritize','openAllocate','launchProject','cancelProject','researchPioneer','nextSprint','handleChoice','showEmpInfo','showTutorial','tutNav','startProject','rerollProjects'].forEach(fn=>window[fn]=eval(fn));
+// Expose globals
+['swTab','doHire','doGenHires','doMentoria','doPromote','doFire','doPrio','openAlloc','toggleAlloc','doLaunch','doRemove','doStart','doReroll','doPioneer','claimMission','nextSprint','handleChoice','closeModal','showEmpInfo','showTut','tutNav'].forEach(fn=>window[fn]=eval(fn));
 
 genHires();
 renderTutStep();
